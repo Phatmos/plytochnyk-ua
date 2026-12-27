@@ -1,0 +1,75 @@
+{
+ "_": "Усе, що міняється без програміста. Після змін: python3 build.py",
+ "domain": "https://plytochnyk-ua.example",
+ "phone": "+380 77 777 09 47",
+ "email": "level.up.kiev.1@gmail.com",
+ "telegram": "https://t.me/+380777770947",
+ "instagram": "https://www.instagram.com/level_up_kiev_/",
+ "facebook": "https://www.facebook.com/profile.php?id=61572485111226",
+ "maps": "https://maps.app.goo.gl/6cfCEZUkdDJJsUdk9",
+ "ga4": "",
+ "turnstile_sitekey": "",
+ "reels": [
+  {
+   "img": "kitchen-before",
+   "t": [
+    "Клей під велику плиту",
+    "Клей под большую плиту",
+    "Adhesive for a big slab"
+   ],
+   "url": "",
+   "video": ""
+  },
+  {
+   "img": "stairs-marble",
+   "t": [
+    "Сходинка під 45°",
+    "Ступень под 45°",
+    "A 45° stair edge"
+   ],
+   "url": "",
+   "video": ""
+  },
+  {
+   "img": "floor-wood",
+   "t": [
+    "Підлога під дерево",
+    "Пол под дерево",
+    "Wood-look floor"
+   ],
+   "url": "",
+   "video": ""
+  },
+  {
+   "img": "waterproof",
+   "t": [
+    "Гідроізоляція ванни",
+    "Гидроизоляция ванной",
+    "Bathroom waterproofing"
+   ],
+   "url": "",
+   "video": ""
+  },
+  {
+   "img": "mitre-corner",
+   "t": [
+    "Стик на підвіконні",
+    "Стык на подоконнике",
+    "Mitred window sill"
+   ],
+   "url": "",
+   "video": ""
+  },
+  {
+   "img": "bath-irpin",
+   "t": [
+    "Ухил «конвертом»",
+    "Уклон «конвертом»",
+    "Envelope-cut slope"
+   ],
+   "url": "",
+   "video": ""
+  }
+ ],
+ "min_area": 8
+}

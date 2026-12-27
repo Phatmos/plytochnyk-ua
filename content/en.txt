@@ -1,0 +1,549 @@
+=== home |
+N: Home
+T: Tiler in Kyiv and Dnipro — tile installation | Plytochnyk UA
+D: Tile and porcelain installation in Kyiv and Dnipro: bathrooms, floors, kitchens, stairs. From {m2} UAH per m². Get an online estimate in a minute.
+H: Large-format tilers
+L: We lay tile and porcelain of any size: bathrooms, floors, walls, backsplashes, stairs. You see the estimate before work starts, not after.
+## Tile installation from the base to the last joint
+Tile stays up because of the preparation, not the glue. Every job starts with checking flatness, moisture and strength. If a wall or floor is out of line, we level and waterproof it first, then set the layout.
+One crew takes the job from the bare surface to the finished grout, so you do not need separate people for the screed, the cutting and the stairs.
+### What people order most
+- Bathrooms: walls, floor, walk-in shower with a slope, hidden access panels.
+- Floors: kitchen, hallway, living room, heated floors.
+- Large-format porcelain: 60×120, 120×120 cm and bigger.
+- Stairs with 45° mitred edges.
+## What a tiler costs
+Standard installation is {m2} UAH per square metre. A 45° mitre is {cut} UAH per linear metre, a hole for a socket or pipe is {hole} UAH. See the full [[price|price list]] or use the [[calc|calculator]].
+? Do you work with English-speaking clients?
+! Yes, write to us in English through the form or Telegram, and send photos and room sizes. All channels are on the [[contact|contact page]].
+? How much is tile installation per m²?
+! The base rate is {m2} UAH per m² of labour. Tile size, pattern, base condition, mitres and holes change the total.
+? Do you cover both cities?
+! Yes: [[kyiv|Kyiv]] with its suburbs and [[dnipro|Dnipro]].
+? How much spare tile should I buy?
+! 10% for a straight layout, 15% for diagonal and herringbone. Buy one batch so the shade matches.
+? Which tile makes a small bathroom look bigger?
+! Large tile. Fewer joints give a calmer wall. Match the grout to the tile and the grid almost disappears.
+? Can new tile go over old tile?
+! Sometimes. The old tile must be firm and flat. We tap-test it, see the [[b_over|article]].
+? Will a 120×240 slab fit my lift?
+! Not every lift. Measure the car diagonally and the door width. If it does not fit, we will suggest another size.
+? When can I walk on new tile?
+! Usually after a day, with full load later. The exact time is printed on the adhesive bag.
+? What should I prepare for the visit?
+! Photos of the room, rough sizes and a tile you like. We measure the rest.
+
+=== kyiv | tiler-kyiv
+N: Tiler in Kyiv
+T: Tiler in Kyiv — tile installation from {m2} UAH per m²
+D: Tiler in Kyiv for bathrooms, floors, large-format porcelain and stairs. All districts plus Irpin, Bucha and Brovary. Estimate before work.
+H: Tiler in Kyiv
+L: New builds, older flats, houses and commercial spaces. We measure on site and name the price before we start.
+## Tiling work in Kyiv
+New buildings often have walls that are several centimetres off and a screed that has not dried. Older flats hide paint under old tile and pipes nobody remembers. We explain the order of work during the site visit.
+Finished jobs include a bathroom in Shevchenkivskyi district, a backsplash in Pechersk, lit entrance stairs in Koncha-Zaspa and bathrooms in Irpin. See the [[projects|project photos]].
+@districts
+## Prices in Kyiv
+Installation is {m2} UAH per m² and a 45° mitre is {cut} UAH per linear metre. Try the [[calc|calculator]] or read the [[price|price list]].
+? Do you travel outside Kyiv?
+! Yes: Irpin, Bucha, Hostomel, Vyshneve, Brovary, Makariv, Fastiv and nearby.
+? Do you take small jobs?
+! No. We do not swap a few tiles, drill one hole or patch after a plumber. We are a specialist crew for bathrooms, floors, stairs and slab walls.
+=== dnipro | tiler-dnipro
+N: Tiler in Dnipro
+T: Tiler in Dnipro — bathrooms, floors, porcelain, stairs
+D: Tile and porcelain installation in Dnipro on both banks: bathrooms, kitchens, floors, stairs. Calculate the cost online.
+H: Tiler in Dnipro
+L: We work on both banks, from a flat bathroom to the floors and stairs of a private house.
+## Tiling work in Dnipro
+The centre has older buildings with thick, uneven walls, so we begin with levelling and waterproofing. In panel blocks every centimetre counts, and we keep the layers thin. Private houses usually need large floor areas, porches and terraces.
+@districts
+## Prices in Dnipro
+The base rate is {m2} UAH per m². Holes, reveals and mitres are counted separately. Send your sizes through the [[calc|calculator]].
+? Can you price a job without a visit?
+! Roughly, yes: from the area, tile size and photos of the base. The final figure comes after measuring.
+? Do you help with tile quantities?
+! Yes. We add about 10% for a straight layout and 15% for diagonal or herringbone.
+=== price | tile-installation-cost
+N: Prices
+T: Tile installation cost per m² in Kyiv and Dnipro, 2026
+D: Tile installation prices: {m2} UAH per m², 45° mitre {cut} UAH per metre, hole {hole} UAH. What changes the total for bathrooms and floors.
+H: Tile installation cost per m²
+L: The base rate, the extras and what they depend on. The calculator gives you a first total.
+@price
+## What the price depends on
+A bathroom with a 4 m² floor can cost more than a flat 12 m² living room, because it has more corners, holes and cuts. We count the area, the linear metres and the individual operations separately.
+- **Tile size.** Mosaic and large slabs take longer than 30×60 tile.
+- **Pattern.** Diagonal and herringbone mean more cutting and more waste.
+- **Base.** Levelling, screed and waterproofing are priced after measuring.
+? Is the tile itself included?
+! No. Prices cover labour, and the calculator can add adhesive, primer and grout.
+? Can the price change during the job?
+! Only if you add work or we find a problem under the old finish. We agree the amount with you first.
+=== calc | tile-calculator
+N: Calculator
+T: Tile installation calculator — online cost estimate
+D: Tile installation calculator: area, tile size, pattern, 45° mitres, holes, materials. A few picture questions and the full breakdown on screen.
+H: Tile installation calculator
+L: A few pictures, your name and phone, and the itemised total appears on screen.
+@calc
+## How to measure the area
+For a floor, multiply length by width. For walls, multiply the perimeter by the height and subtract doors and windows. Add 10% spare tile for a straight layout and 15% for diagonal or herringbone. All rates are in the [[price|price list]].
+? How accurate is it?
+! It is a first estimate from your numbers. We confirm the final sum after measuring, once we see the base.
+? What happens after I send it?
+! The total opens on the screen with a breakdown. We call you back, and you can send photos on Telegram.
+=== projects | projects
+N: Projects
+T: Tile installation photos: bathrooms, kitchen, stairs
+D: Our tiling work in Kyiv and the region: bathrooms, floors, a slab backsplash and porcelain stairs. Before, during and after.
+H: Projects
+L: Shot on site with a phone, clamps and levels included, so you can see how it is made.
+@projects
+## Before and after
+One kitchen wall in Pechersk: adhesive and laser lines on the left, two marble-look slabs with finished sockets on the right. Drag the handle.
+@slider
+## Site videos
+@reels
+=== contact | contact
+N: Contact
+T: Contact a tiler in Kyiv or Dnipro | Plytochnyk UA
+D: Call or send a request for tile installation in Kyiv and Dnipro. Add photos and sizes to get a first estimate.
+H: Contact
+L: Tell us the city, the room and the area. A photo of the base helps a lot.
+@contact
+## What to send
+- room sizes and wall height;
+- tile size and name, if chosen;
+- two or three photos of the floor, corners and pipes;
+- your city and district.
+=== services | tile-installation
+N: All services
+T: Tile installation services in Kyiv and Dnipro
+D: Tile installation services: bathrooms, floors, kitchens, large format, stairs, mosaic, grout and base preparation. From {m2} UAH per m².
+H: Tile installation services
+L: Pick your job. Each page shows the order of work, what to check at handover and what the price depends on.
+@services
+## How we choose the method
+The room decides, not the tile. A shower starts with waterproofing, a terrace with drainage, a slab wall with a perfectly flat base. We name the method and the price before we start.
+? Do you work with tile I already bought?
+! Yes. Send the name or a photo of the box and we check the size, the batch and the quantity.
+? Who buys the materials?
+! You can, from our list, or we bring adhesive, primer and grout and add them to the estimate.
+=== large | large-format-tile
+N: Large format
+T: Large-format porcelain installation — slabs up to 120×240
+D: Large-format porcelain installation in Kyiv and Dnipro: 60×120, 120×120, 120×240 cm slabs for floors, walls and kitchens. Two tilers per slab.
+H: Large-format porcelain installation
+L: A slab looks like solid stone when it is carried, cut and bedded properly.
+## Why large format is its own trade
+One person cannot lift a 120×240 slab. Two tilers carry it on a suction frame, score it along a guide and snap it in one move. A mistake costs a whole slab, so we draw the cutting plan first and agree the veining with you.
+### What the base needs
+No more than 2 mm out over two metres. Small tile hides a wave, a slab shows it as a glare. If needed we start with [[prep|levelling]].
+### Adhesive and laying
+We spread adhesive on the surface and a thin layer on the back of the slab, with ridges in one direction so the air can escape. C2TE S1 flexible adhesive and levelling clips on every joint.
+## Where slabs work best
+In a small [[bath|bathroom]] they remove the grid of joints, in a [[kitchen|kitchen]] two slabs cover the backsplash, on [[stairs|stairs]] tread and riser come from one sheet.
+## Price
+The rate is above the base one because two tilers work with special tools. See the [[price|price list]] or use the [[calc|calculator]].
+? What counts as large format?
+! Usually tile with one side from 120 cm. 60×120 already needs adhesive on both faces.
+? Will a big slab fit into my flat?
+! Check the lift and the staircase before you buy. We measure the route during the visit.
+=== bath | bathroom-tiling
+N: Bathroom tiling
+T: Bathroom tiling in Kyiv and Dnipro — price and photos
+D: Bathroom tiling: waterproofing, level-access shower, hidden access panels, 45° corners. From {m2} UAH per m² in Kyiv and Dnipro.
+H: Bathroom tiling
+L: Walls, floor, shower, boxed pipes and panels. First the water has nowhere to go, then it all looks good.
+## The right order of work
+We check the corners and walls, set the bath or tray and seal the wet zones with tape in every corner. Only then comes the layout: whole tiles where you look, cuts where you do not.
+In a shower without a tray we form a 1.5–2% slope to the drain. Large tile is cut as an envelope for this, as in our job in Irpin.
+### Details you see every day
+- wall and floor joints run in one line;
+- holes for taps are clean and covered;
+- the access panel opens but stays invisible;
+- outer corners are mitred [[cut|at 45°]].
+## Which tile to choose
+Matt R10 or higher for the floor, R10–R11 in the shower. Gloss is fine on walls. In a small room 60×120 porcelain means fewer joints and easier cleaning.
+## Price
+The base rate is {m2} UAH per m². Work out your room in the [[calc|calculator]].
+? How long does a bathroom take?
+! It depends on area, size and base. Waterproofing, adhesive and grout all need time to dry. We put the date in the estimate.
+? Is waterproofing necessary?
+! In the shower and around the bath, yes. Tile and cement grout let moisture through, the layer below keeps it out.
+=== floor | floor-tiling
+N: Floor tiling
+T: Floor tiling — cost per m², kitchen, hall, living room
+D: Floor tile and porcelain installation: kitchen, hall, bathroom, heated floors. From {m2} UAH per m². Flat, no hollow spots, guaranteed.
+H: Floor tiling
+L: Wood, stone or concrete look for a flat or a house. Laser-flat, full adhesive bed, even joints.
+## How we lay a floor
+A floor works under load, so a hollow under a tile becomes a crack. We comb adhesive onto the base and add a thin layer to the back of large tile. Clips come off only after the adhesive sets.
+The base must be within 2–3 mm over two metres. If not, we start with [[prep|a screed or a levelling compound]].
+### Heated floors
+They need C2TE S1 adhesive, movement joints at the walls and a pause before switching on, usually about 28 days.
+### Wood-look planks
+Long planks are slightly bowed, so we shift them by a third, not by half. That way there are no lips between tiles.
+## Price
+From {m2} UAH per m² of labour. Skirting, door trimming and base work are added if needed. [[calc|Work out your area]].
+? When can I walk on it?
+! Usually after 24 hours on standard adhesive. Furniture is better after a few days.
+? Can you tile over a fresh screed?
+! No. It has to dry first, roughly 28 days and longer for a thick layer.
+=== wall | wall-tiling
+N: Wall tiling
+T: Wall tiling — bathroom, kitchen, hall, feature walls
+D: Wall tile installation: bathroom, kitchen, hall and feature walls. 45° corners, clean holes. From {m2} UAH per m² in Kyiv and Dnipro.
+H: Wall tiling
+L: You look at a wall all day, so we find the straight line before the first adhesive goes on.
+## No surprises
+Starting from the floor is a common mistake, because floors are rarely level. We set the second row by laser, tile upwards from it and cut the bottom row last.
+### How much weight a wall takes
+Gypsum plaster and drywall have a weight limit per square metre, cement plaster holds more. We check the strength during the visit.
+## Corners, niches and sockets
+Outer corners get a [[cut|45° mitre]] or a metal trim. Socket holes are cut with a diamond core. Niches are planned so their joints meet the wall joints.
+? What does it cost?
+! From {m2} UAH per m². Holes are {hole} UAH each, reveals {rev} UAH per metre.
+? Do you remove old paint?
+! Yes. Tile falls off together with paint, so we strip it or key the surface.
+=== kitchen | kitchen-backsplash
+N: Kitchen backsplash
+T: Kitchen backsplash tiling: slabs, tile, sockets
+D: Kitchen backsplash in tile, slabs or mosaic: socket holes, worktop joint, epoxy grout. Installation in Kyiv and Dnipro.
+H: Kitchen backsplash and wall tiling
+L: From classic metro tile to two solid slabs with no horizontal joint.
+## A backsplash from two slabs
+In Pechersk we covered the working wall with two marble-look slabs: one joint centred on the hob and the veining carried across it. The socket holes were cut first, by laser marks.
+## What to think about
+- **Height.** Usually 60 cm between worktop and cabinets plus 1–2 cm.
+- **Sockets.** Fix their position before the layout so no hole lands on a tile edge.
+- **Grout.** Use epoxy near the hob and sink. See [[grout|grouting]].
+- **Worktop joint.** Coloured silicone, not hard grout.
+? Before or after the furniture?
+! After the base units and worktop, before the wall units. Then the joint is straight.
+? What does it cost?
+! The area is small, so holes, mitres and tile size decide. Use the [[calc|calculator]].
+=== stairs | tiled-stairs
+N: Tiled stairs
+T: Tiled stairs — porcelain treads, 45° edges, lighting
+D: Porcelain stairs indoors and outdoors: treads, risers, hidden lighting. 45° mitre {cut} UAH per metre. Kyiv and Dnipro.
+H: Tiled stairs
+L: Every step is an edge you stand on daily. We build it from porcelain at 45°, with no plastic trims.
+## How we clad stairs
+Concrete steps are almost never equal, so we measure each one and even out the height first. Then we cut treads and risers, join the edges [[cut|at 45°]] with epoxy, clamp and polish them.
+### Lighting
+The channel for the LED strip goes under the tread before tiling and the cable is laid early, so mention it at the visit.
+## Indoors and outdoors
+Indoors choose a matt surface. Outdoors you need frost-proof R11 porcelain, a slope for water and flexible adhesive. See [[outdoor|outdoor tiling]].
+? Mitre or metal trim?
+! Trim takes knocks better, a mitre looks like a solid slab. We leave a small chamfer so it does not chip.
+? Can you tile wooden stairs?
+! They need a rigid base. Wood moves, so we usually advise another finish.
+=== mosaic | mosaic-installation
+N: Mosaic
+T: Mosaic installation: showers, pools, backsplashes
+D: Glass and ceramic mosaic for showers, pools, hammams and backsplashes. White adhesive and epoxy grout. Kyiv and Dnipro.
+H: Mosaic installation
+L: Hundreds of joints in every square metre. Either they are all straight or you see it from the door.
+## What is different
+Mosaic is thin and follows every bump, so the wall has to be perfect. Glass goes on white adhesive, because grey changes its colour. We line up the sheets so their edges disappear.
+### Where it works
+- shower floors: the small step follows the slope;
+- niches and accent bands in a [[bath|bathroom]];
+- a [[kitchen|kitchen backsplash]];
+- curved benches and columns.
+## Pools
+The shell needs waterproofing, curing and a water test before tiling, and adhesive and epoxy grout approved for permanent immersion.
+? Which grout?
+! Epoxy in showers and pools. Cement is fine on dry decoration.
+? Can it go on a curve?
+! Yes, that is its strength. The tighter the curve, the smaller the chip.
+=== grout | tile-grouting
+N: Grouting
+T: Tile grouting and regrouting — cement and epoxy
+D: New grout and regrouting of old joints on floors and walls. Cement and epoxy. Send a photo for a price, Kyiv and Dnipro.
+H: Tile grouting
+L: New grout or a refresh: dark, cracked and washed-out joints go back to one colour.
+## How we grout
+We clean the joint to its full depth, vacuum it and fill it diagonally with a rubber float. Corners and bath edges get silicone, because hard grout would crack there.
+## Regrouting
+If the tile holds well and only the joints look bad, there is no need to replace it. We cut the old grout out, remove the dust and grout again.
+## Price
+It depends on joint width, tile size and grout type: the smaller the tile, the more metres of joint. Rates are in the [[price|price list]].
+? Epoxy or cement?
+! Epoxy for showers, backsplashes and pools. Cement is enough on dry walls. See the article on [[b_grout|grout]].
+? Why does grout go dark?
+! Usually too much water in the mix, early washing or no sealer.
+=== cut | tile-cutting-45-mitre
+N: Cutting and 45° mitre
+T: Tile cutting and 45° mitre — price per metre
+D: Porcelain cutting, 45° mitres and socket holes. {cut} UAH per metre, a hole {hole} UAH. Kyiv and Dnipro.
+H: Tile cutting and 45° mitres
+L: A corner with no trim, a hole with no chips, a sill that looks like solid stone.
+## The 45° mitre
+Both tiles are cut at an angle from the back and meet in one edge. We leave about a millimetre of the face so the edge is not sharp, fill the joint with matching epoxy, clamp it and polish.
+### Where we use it
+- outer corners in a [[bath|bathroom]];
+- [[stairs|stairs]] and window sills;
+- vanity tops, niches and shelves.
+## Cutting porcelain
+Porcelain is dense: it needs a diamond blade, water and a slow feed. Long cuts are scored and snapped along a guide. Holes are made with a diamond core.
+## Price
+A glued and polished mitre is {cut} UAH per metre, a hole {hole} UAH. See the [[price|price list]].
+? Do you cut tile without laying it?
+! No. Cutting is part of a job where we install the tile.
+? Does the edge chip?
+! With a chamfer and epoxy it lasts. Where things hit the corner we suggest metal trim.
+=== prep | base-preparation
+N: Base preparation
+T: Screed, levelling and waterproofing under tile
+D: Levelling floors and walls for tile, screed, waterproofing, heated floors, priming. A flat base means tile without cracks.
+H: Base preparation for tile
+L: The part you never see in photos and the one everything else depends on.
+## Floors
+We check with a laser and a two-metre straightedge. A small dip takes self-levelling compound, a bigger one a cement screed. A screed dries for about a week per centimetre up to 4 cm.
+## Walls
+Wet-room walls are plastered to guides and the corners squared. Priming is mandatory, smooth concrete gets a bonding coat.
+## Waterproofing
+Two crossed coats, tape in the corners and collars on pipes. Required in showers, bathroom floors, around the bath and on [[outdoor|balconies and terraces]].
+## Heated floors
+The mat goes into adhesive or screed, the sensor into a conduit so it can be replaced. We measure the resistance before and after.
+? Can you level a wall with adhesive?
+! No. A thick layer shrinks and the tile moves.
+? What does it cost?
+! It depends on the base, so we price it after measuring. [[contact|Send a request]].
+=== pattern | tile-patterns
+N: Tile patterns
+T: Tile patterns: herringbone, diagonal, offset
+D: Herringbone, diagonal and offset tile layouts: spare tile, cutting, price. Drawn before we start. Kyiv and Dnipro.
+H: Tile patterns: herringbone, diagonal, offset
+L: The same tile in another pattern is another room. You see the layout before we open the adhesive.
+## Herringbone
+It starts from a centre line: a millimetre at the first row becomes visible at the end of the room. Planks such as 7×28 or 10×60 work best. Order about 15% spare.
+## Diagonal
+It hides walls that are not parallel and makes a narrow room look wider. The price is triangular cuts along every wall and more waste.
+## Rules we follow
+A whole tile at the doorway, and no visible strip narrower than a third of a tile. For wood-look planks the shift is a third of the length.
+### How we agree the layout
+We draw it to your sizes, mark the cuts and count the tile. You see it before you buy. Extras are in the [[price|price list]].
+? What does herringbone cost?
+! There is an extra on the base rate, shown in the price list, and about 5% more tile than a straight layout.
+? Can I mix tiles?
+! Yes, for example a herringbone rug inside a border. Tie the edge to a door or to furniture.
+=== outdoor | outdoor-tiling
+N: Outdoor tiling
+T: Outdoor tiling: terrace, porch, balcony, facade
+D: Outdoor tile installation: terraces, porches, balconies, clinker on facades. Slope, waterproofing, frost-proof adhesive. Kyiv and Dnipro.
+H: Terrace, balcony and facade tiling
+L: In winter the water in a joint turns to ice. Outdoors the method matters more than the pattern.
+## Terraces
+A cured base with a 1.5–2% slope away from the house, waterproofing, flexible frost-proof adhesive with no voids and a wide joint. Movement joints split the terrace so heat and frost do not tear it.
+## Balconies
+An open balcony is treated like a terrace: slope, waterproofing, drip edge. A glazed one is simpler but unheated, so it still needs frost-proof tile.
+## Clinker facades
+Clinker absorbs little water. On an insulated facade it goes over a reinforced layer with anchors, following the insulation maker's system.
+? At what temperature can you work?
+! Usually from +5 to +25 °C, with no rain or direct sun.
+? Do you lay paving?
+! No, that is a different method on sand. We work with ceramic, porcelain and clinker on adhesive.
+=== about | about
+N: About us
+T: About us — a tiling crew in Kyiv and Dnipro
+D: Plytochnyk UA lays tile, porcelain and large slabs. How we work, what we check and what we answer for.
+H: A crew that only lays tile
+L: Not a general builder. One trade: tile, porcelain, mosaic and everything under them.
+=== blog | blog
+N: Blog
+T: Tiling blog: how to choose, lay and grout tile
+D: Practical tiling articles: bathrooms, floors and large format. Choosing tile, showers without a tray, 120×240 slabs, grout and mitres.
+H: Tiling blog
+L: Answers to the questions we hear on every site visit.
+=== b_steps | blog/tiling-steps
+N: Tiling step by step
+T: Tiling step by step: from the base to the grout
+D: Seven steps of a tile job you can use to check any tiler: base, primer, waterproofing, layout, adhesive, clips, grout.
+H: Tiling step by step
+L: Seven steps you can check any tiler by, including us.
+## 1. Check the base
+Straightedge, laser, moisture. If the surface is out by more than 2–3 mm over two metres, it is levelled first.
+## 2. Prime and waterproof
+Primer binds the dust. In wet rooms two coats of membrane follow, with tape in the corners.
+## 3. Draw the layout
+Whole tiles at the door and in sight, cuts in the corners. The quantity is counted from the drawing.
+## 4. Adhesive
+A notched trowel, ridges in one direction. Large tile gets a layer on the back too.
+## 5. Level the joints
+Clips hold neighbouring tiles in one plane until the adhesive sets.
+## 6. Grout
+After the time the adhesive maker states, usually a day on walls and longer on floors.
+## 7. Hand over
+Look along the surface with a torch and tap the tile. A dull sound means a void.
+? How long does it all take?
+! It depends on the area and the drying times. We write the dates in the estimate.
+=== b_choose | blog/how-to-choose-floor-tile
+N: How to choose floor tile
+T: How to choose floor tile: five numbers on the box
+D: Slip class, wear, batch, calibre and water absorption: five things on the tile box that matter more than the picture.
+H: How to choose floor tile
+L: Five things on the box that matter more than the picture in the catalogue.
+## Slip class
+R9 for dry rooms, R10 for kitchens and bathrooms, R11 for outdoors and stairs.
+## Wear
+For glazed tile look at PEI: 3 for a flat, 4 for a hall and kitchen. Full-body porcelain does not show wear.
+## Batch and shade
+Every box in one room should have the same batch number. Shades differ between batches.
+## Calibre
+One calibre means one size. Different calibres will not line up joint to joint.
+## Water absorption
+Below 0.5% is porcelain. Outdoors and on balconies nothing else should be used.
+? How much spare tile?
+! 10% for a straight layout, 15% for diagonal and herringbone. See [[pattern|patterns]].
+=== b_over | blog/tile-over-tile
+N: Tile over tile
+T: Can you tile over old tile? How to check
+D: When new tile can go over old, how to test it, what primer to use and when old tile has to come off.
+H: Can you tile over old tile
+L: You can, if the old tile holds better than you expect. Here is how to check.
+## Tap it
+A dull sound means a void. A few loose tiles can be removed and filled. If more than a fifth sounds hollow, take it all off.
+## Check the height
+New tile and adhesive add 12–20 mm. Look at the doors, the sockets and the shower drain.
+## Prepare the surface
+Degrease, sand the glaze and apply a bonding primer. Only flexible C2 adhesive works here.
+## When not to do it
+In showers with failed waterproofing, on drywall and under heavy slabs. There the old layer comes off.
+? Will it last as long?
+! On a sound old layer, yes. The new tile is only as strong as what it stands on.
+=== b_grout | blog/which-grout
+N: Which grout to choose
+T: Which grout to choose: cement or epoxy
+D: Cement or epoxy grout: where each one works, joint width, colour and care. Shower, kitchen, floor and pool.
+H: Which tile grout to choose
+L: Cement is cheaper, epoxy stays clean longer.
+@groutcmp
+## Showers and pools
+Epoxy: it does not absorb water, so it does not go dark.
+## Kitchen
+Epoxy by the hob and sink. Cement with a sealer is fine elsewhere.
+## Colour
+In the colour of the tile the wall looks solid. A contrast shows every joint, so the layout has to be perfect.
+? Can I grout epoxy over cement?
+! Only after cutting the old grout out. See [[grout|regrouting]].
+=== b_types | blog/types-of-tile
+N: Types of tile
+T: Types of tile and where each one works
+D: Ceramic, porcelain, clinker and mosaic: what each tile is good for and where it should not be used.
+H: Types of tile and where each one works
+L: Ceramic, porcelain, clinker, mosaic: in short, what goes where.
+## Ceramic
+Light and easy to cut. Good for indoor walls.
+## Porcelain
+Dense, hardly absorbs water. Floors, showers, terraces, [[large|large slabs]].
+## Clinker
+Frost-proof and rough. Porches, steps and facades.
+## Mosaic
+Small chips on a sheet. Shower floors, niches, pools and curves. See [[mosaic|mosaic]].
+? Is porcelain always better?
+! No. On a kitchen wall ceramic does the same job for less.
+=== b_slab | blog/120x240-slabs
+N: 120×240 slabs: lift, delivery, fitting
+T: 120×240 slabs: lift, delivery and installation
+D: How to deliver, carry and install a 120×240 porcelain slab: lift size, base, double adhesive, cutting plan and spare.
+H: 120×240 porcelain: what to check before you buy
+L: A big slab looks great on a wall and passes badly through a door. Measure this first.
+## From the van to the room
+The slab travels upright and does not bend. Measure the lift on the diagonal, the turn of the stairs, the doors and the hall. If it does not fit, use a crane through the window or choose 60×120.
+## Weight and people
+A 9 mm slab weighs about 60 kg. Two people carry it on a suction frame.
+## Base
+No more than 2 mm out over two metres. So the wall is [[prep|levelled]] before the slabs are ordered.
+## Two layers of adhesive
+On the wall and on the back of the slab, ridges in one direction.
+## Cutting plan and spare
+We draw where the joint runs and where the sockets fall. Buy at least one extra slab: another batch may differ in shade.
+? Can it go on a floor?
+! Yes, on a flat rigid base with a full adhesive bed.
+=== b_shower | blog/walk-in-shower
+N: Shower without a tray
+T: Tiled shower without a tray: slope, drain, sealing
+D: How to build a level tiled shower: floor height, 1.5–2% slope, point or linear drain, waterproofing, non-slip tile.
+H: A tiled shower without a tray that does not leak
+L: The floor runs into the shower with no step. It works only when the water knows where to go.
+## Is there enough height
+Drain, trap and slope usually need 8–12 cm above the slab. Low traps need less. Decide before the screed.
+## Slope of 1.5–2%
+Less and water stands, more and you feel it. A point drain needs four slopes, a linear one by the wall just one, so a slab can stay whole.
+## Waterproofing
+Two crossed coats, tape in corners, collars on pipes, a flange on the drain. Shower walls are sealed to full height. More in [[prep|base preparation]].
+## Tile and grout
+Matt R10–R11 on the floor or small mosaic. [[b_grout|Epoxy]] in the joints.
+? Can it be done in a flat?
+! Usually yes, if the floor height allows it. We check at the visit.
+=== b_mitre | blog/mitre-or-trim
+N: 45° mitre or trim
+T: 45° mitre or metal trim: which one for a corner
+D: We compare a 45° mitre and a metal trim on outer tile corners: look, strength, price and where each one belongs.
+H: Outer corners: 45° mitre or metal trim
+L: Both are correct. The question is who walks past that corner.
+## The mitre
+Two slabs meet in one edge and the veining carries on around it. The edge is thin, so we chamfer it and fill it with epoxy.
+## The trim
+Metal takes the knock. You can see it, but the corner survives a pram, a suitcase and a dog.
+## What to pick
+- boxed pipes, niches, sills: mitre;
+- a busy hall corner: trim;
+- stairs at home: a chamfered mitre;
+- stairs in a shop: trim.
+## Price
+A glued and polished mitre is {cut} UAH per metre. All rates are in the [[price|price list]], examples on [[cut|cutting and mitres]].
+? Can ordinary ceramic be mitred?
+! It can, but the body shows on the edge. Full-body porcelain looks better.
+=== privacy | privacy
+N: Privacy and cookies
+T: Privacy policy and cookies | Plytochnyk UA
+D: What data the Plytochnyk UA website collects, why it is needed, how cookies work and how to ask us to delete your data.
+H: Privacy and cookies
+L: In short: we take only what we need to price the job and call you back.
+## What we collect
+Your name, phone, email, city and the calculator answers you type in. The server keeps your address for a few minutes to stop spam.
+## Why
+To prepare the estimate, call you and arrange a visit. We do not sell or publish your data.
+## Cookies
+Necessary storage remembers your cookie choice and calculator answers. Analytics runs only if you agree.
+## Your rights
+You can ask what we hold, correct it or have it deleted. Write to the email on the contact page.
+
+=== hidden | concealed-tile-work
+N: Flush plates, hatches, sockets
+T: Tiling around flush plates, hidden hatches and sockets
+D: Tiled boxing for a wall-hung toilet, invisible access hatch, lit shower niche, socket holes in porcelain. Kyiv and Dnipro, price up front.
+H: Concealed work: flush plates, hatches, niches, sockets
+L: A button centred on the slab, a hatch you cannot see, sockets in one line. Small things that show who did the job.
+## Tiling a wall-hung toilet frame
+We board the frame with two layers of moisture-resistant sheet so the box does not flex. The flush plate sits at the centre of a slab or on a joint. The steel frame carries the load, so the tile around the bolts does not crack. Outer edges are [[cut|mitred at 45°]].
+## Hidden access hatch
+The hatch covers meters, manifolds and traps. We match it to the joint grid, so the lid is one whole tile and only a thin line shows. The door must carry porcelain, so choose the model before the tile.
+## Shower niche
+The niche starts with the [[prep|waterproofing]]: the shelf gets a slight fall so water does not stand. [[mosaic|Mosaic]] or the same slab works well inside. The light strip goes into a profile before grouting.
+## Sockets and holes in porcelain
+Holes are cut with a wet diamond core, {hole} UAH each. A row of sockets is marked with one template so the frame sits tight. On a [[kitchen|kitchen wall]] we cut them before fitting the slab.
+? Will tile hold a wall-hung toilet?
+! Yes. The steel frame carries the weight and the tile only covers the box. The boarding must be stiff with no voids behind the tile.
+? Can a hatch go into a finished wall?
+! Yes, but it takes longer: we lift a few tiles and match the batch. It is cheaper to plan it first.
+? When should I buy the flush plate and sockets?
+! Before tiling starts. We need real sizes, not a catalogue picture.
+
+=== where | service-area
+N: Where we work
+T: Tilers in Kyiv, Irpin, Bucha, Brovary and Dnipro
+D: Where we lay tile: Kyiv, Pechersk, Koncha-Zaspa, Irpin, Bucha, Hostomel, Vyshneve, Brovary, Makariv, Fastiv and all of Dnipro.
+H: Tile installation by city and district
+L: Kyiv with its suburbs and Dnipro. Every place has its own buildings, walls and jobs.
+? Do you charge extra to travel outside the city?
+! We agree on travel before the visit. It is a separate line in the estimate, never a surprise at the end.
+? My town is not listed. Will you come?
+! Send the area and the place. We often take larger jobs in the region: a house, stairs, a terrace.
+? Are prices the same in Kyiv and Dnipro?
+! The base rate is the same, from {m2} UAH per m² of labour. Base preparation and delivery can differ.

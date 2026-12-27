@@ -99,3 +99,7 @@ W['x_sock']=['Розетки в плитці','Розетки в плитке','
 W['b_new']=['Рівна стяжка й штукатурка','Ровная стяжка и штукатурка','Fresh screed and plaster'];W['b_old']=['Стара плитка','Старая плитка','Old tile'];W['b_raw']=['Голий бетон або цегла','Голый бетон или кирпич','Bare concrete or brick'];W['b_dk']=['Не знаю, гляньте ви','Не знаю, посмотрите вы','Not sure, please check']
 import json as _j,pathlib as _p
 _m=str(_j.loads((_p.Path(__file__).parent/'rates.json').read_text())['m2']);CW['price']=[x.replace('{m2}',_m) for x in CW['price']]
+# GitHub Pages: сервера немає, заявку надсилає сама людина готовим повідомленням
+S['stg']=['Лишився один дотик: надішліть готове повідомлення майстру.','Осталось одно касание: отправьте готовое сообщение мастеру.','One last tap: send the ready message to the tiler.']
+S['stb']=['Надіслати в Telegram','Отправить в Telegram','Send on Telegram']
+S['stm']=['Вітаю! Хочу кошторис на плитку.','Здравствуйте! Хочу смету на плитку.','Hello! I would like a tiling estimate.']

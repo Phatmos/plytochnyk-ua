@@ -213,3 +213,5 @@ dialog.off{width:min(840px,calc(100vw - 24px));overflow:visible;background:none}
 .h-hid .hi>img{height:max(660px,min(760px,84vh))}.h-hid .card1 h1{font-size:clamp(28px,2.700vw,42px)}.h-hid .card1 .row{gap:10px}.cts a:last-child{grid-column:1/-1}
 @media(max-width:900px){.h-hid .hi>img{height:auto}}
 .wiz{min-height:560px}#pop-wiz .wiz{min-height:0}@media(max-width:600px){.wiz{min-height:620px}}
+.msg .btn{color:#fff;margin-top:12px;background:var(--og)}
+@media(min-width:901px){.cfr,.hr{min-height:610px;display:grid;align-items:center}}

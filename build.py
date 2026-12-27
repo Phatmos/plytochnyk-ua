@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """python3 build.py           -> dist/site    живий сайт (чисті URL)
+   python3 build.py --github  -> dist/github  версія для GitHub Pages, заявки йдуть повідомленням у Telegram
    python3 build.py --preview -> dist/preview плоскі файли для перегляду"""
 import re,json,sys,shutil,html,datetime
 from pathlib import Path
 from ui import *
 from ui3 import TIPS,W,CW
 from content.projects import PR
-PRE='--preview' in sys.argv; ROOT=Path(__file__).parent; OUT=ROOT/'dist'/('preview' if PRE else 'site')
+PRE='--preview' in sys.argv; GH='--github' in sys.argv; ROOT=Path(__file__).parent; OUT=ROOT/'dist'/('preview' if PRE else 'github' if GH else 'site')
 CFG=json.loads((ROOT/'config.json').read_text()); R=json.loads((ROOT/'rates.json').read_text())
-DOM=CFG['domain'].rstrip('/'); L=['uk','ru','en']; NI={'uk':0,'ru':1,'en':2}; DATE='2026-12-26'; esc=lambda s:html.escape(str(s),quote=True)
+DOM=(CFG['github_pages'] if GH else CFG['domain']).rstrip('/'); BASE='/'+DOM.split('/',3)[3] if GH else ''; L=['uk','ru','en']; NI={'uk':0,'ru':1,'en':2}; DATE='2026-12-26'; esc=lambda s:html.escape(str(s),quote=True)
 SVC=['bath','floor','wall','kitchen','large','stairs','mosaic','grout','cut','prep','pattern','outdoor','hidden']; POSTS=['b_price','b_slab','b_heat','b_shower','b_mitre','b_glue','b_spare','b_grout','b_over','b_steps','b_choose','b_types']
 PIC=dict(kyiv='bath-marble',dnipro='floor-wood',services='stairs-pechersk',price='bath-gold',bath='bath-marble',floor='floor-wood',wall='bath-gold',kitchen='kitchen-after',large='kitchen-after',stairs='stairs-pechersk',mosaic='bath-terrazzo',grout='joint',cut='mitre-corner',prep='waterproof',pattern='floor-wood',outdoor='stairs-koncha',about='stairs-marble',b_steps='floor-wood',b_choose='bath-terrazzo',b_over='waterproof',b_grout='joint',b_types='bath-gold')
 REL=dict(hidden=['bath','kitchen','cut','mosaic'],kyiv=['bath','large','stairs','price'],dnipro=['bath','floor','outdoor','price'],services=['price','kyiv','dnipro','b_steps'],price=['b_price','floor','large','cut'],bath=['hidden','grout','b_shower','prep'],floor=['b_heat','pattern','b_choose','large'],wall=['bath','kitchen','cut','large'],kitchen=['wall','mosaic','large','b_grout'],large=['floor','stairs','cut','kitchen'],stairs=['cut','large','outdoor','projects'],mosaic=['grout','bath','kitchen','b_types'],grout=['b_grout','bath','floor','mosaic'],cut=['stairs','large','wall','price'],prep=['floor','bath','outdoor','b_steps'],pattern=['floor','b_steps','calc','large'],outdoor=['stairs','prep','b_types','large'],about=['projects','kyiv','dnipro','contact'],b_steps=['prep','pattern','grout','b_over'],b_choose=['floor','kitchen','large','b_types'],b_over=['prep','floor','wall','b_steps'],b_grout=['grout','bath','kitchen','mosaic'],b_types=['large','mosaic','outdoor','b_choose'],calc=['price','cut','pattern','b_choose'],projects=['bath','kitchen','stairs','about'],contact=['about','kyiv','dnipro','price'],blog=['services','price','calc','projects'])
@@ -41,8 +42,8 @@ for l in L:
 def path(l,k): s=P[l][k]['slug']; return '/'+('' if l=='uk' else l+'/')+(s+'/' if s else '')
 def url(l,k):
     if k not in P[l]: l='uk'
-    return f"{l}-{k.replace('_','-')}.html" if PRE else path(l,k)
-A='' if PRE else '/'
+    return f"{l}-{k.replace('_','-')}.html" if PRE else BASE+path(l,k)
+A='' if PRE else BASE+'/'
 def img(n,i,sizes='(max-width:820px) 100vw, 50vw',eager=False,alt=None):
     import cv2
     h,w=DIM.setdefault(n,cv2.imread(str(ROOT/f'assets/img/{n}.webp')).shape[:2])
@@ -160,10 +161,10 @@ def OGP(k):
 def alts(k): return [l for l in L if k in P[l]]
 def page(k,l,m=None,nf=False):
     t=T(l);p=P[l][k];title=t('h404') if nf else p['T'];u=DOM+path(l,k)
-    seo=f'<meta name="robots" content="{"noindex" if nf or PRE else "index,follow,max-image-preview:large"}">'
+    seo=f'<meta name="robots" content="{"noindex" if nf or PRE or GH else "index,follow,max-image-preview:large"}">'
     if not nf: seo+=f'<link rel="canonical" href="{u}">'+''.join(f'<link rel="alternate" hreflang="{x}" href="{DOM+path(x,k)}">' for x in alts(k))+f'<link rel="alternate" hreflang="x-default" href="{DOM+path("uk",k)}">'
     ogi=DOM+('/assets/og/'+OGP(k)+'.jpg' if not PRE else '/assets/img/og.jpg'); loc=['uk_UA','ru_UA','en_GB'][t.i]
-    C=dict(rates=R,phone=CFG['phone'],telegram=CFG['telegram'],api='/api/lead.php',minArea=CFG.get('min_area',8),img=A+'assets/img/',ga4=CFG['ga4'],preview=PRE)
+    C=dict(rates=R,phone=CFG['phone'],telegram=CFG['telegram'],api=A+'api/lead.php',minArea=CFG.get('min_area',8),img=A+'assets/img/',ga4=CFG['ga4'],preview=PRE,static=GH)
     js={x:v[t.i] for x,v in S.items()}|{'W':{x:v[t.i] for x,v in W.items()},'fm':{x:t('fm_'+x) for x in('std','f120','slab','mosaic')},'pt':{x:t('pt_'+x) for x in('straight','offset','diagonal','herringbone')},'tips':TIPS[t.i],'close':t('close'),'prev':t('prev'),'next':t('next'),'uah':t('uah'),'sqm':t('sqm'),'cw':{x:v[t.i] for x,v in CW.items()}}
     ts='<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if CFG['turnstile_sitekey'] and not PRE else ''
     cs='<meta name="claude:search" content="Website for a tile installation crew with service pages, a cost calculator, project photos and a blog, in Ukrainian, Russian and English. Visitors compare before and after photos, estimate a tiling job and send a request. Blue and orange with a tiler mascot, a picture-based price quiz, rendered tile-size and pattern viewers, a city district map and a different layout for every service.">' if PRE else ''
@@ -200,10 +201,11 @@ if __name__=='__main__':
         for q in OG:
             a=cv2.imread(str(ROOT/f'assets/img/{q}.webp'));h,w=a.shape[:2];z=max(1200/w,630/h);a=cv2.resize(a,(round(w*z)+1,round(h*z)+1),interpolation=cv2.INTER_AREA);y=(a.shape[0]-630)//2;x0=(a.shape[1]-1200)//2;cv2.imwrite(str(OUT/f'assets/og/{q}.jpg'),a[y:y+630,x0:x0+1200],[cv2.IMWRITE_JPEG_QUALITY,80])
         shutil.copy(ROOT/'assets/favicon.ico',OUT/'favicon.ico')
-        t=T('uk'); (OUT/'404.html').write_text(page('home','uk',f'<section class="h-min"><div class="t"><h1>{t("h404")}</h1><div class="row"><a class="btn" href="/">{P["uk"]["home"]["N"]}</a><a class="btn ln" href="{url("uk","services")}">{t("services")}</a></div></div></section>',True))
+        t=T('uk'); (OUT/'404.html').write_text(page('home','uk',f'<section class="h-min"><div class="t"><h1>{t("h404")}</h1><div class="row"><a class="btn" href="{A}">{P["uk"]["home"]["N"]}</a><a class="btn ln" href="{url("uk","services")}">{t("services")}</a></div></div></section>',True))
         sm=''.join(f'<url><loc>{DOM+path(l,k)}</loc><lastmod>{DATE}</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{DOM+path(x,k)}"/>' for x in alts(k))+f'<xhtml:link rel="alternate" hreflang="x-default" href="{DOM+path("uk",k)}"/><image:image><image:loc>{DOM}/assets/og/{OGP(k)}.jpg</image:loc></image:image></url>\n' for l in L for k in P[l])
         (OUT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{sm}</urlset>\n')
         (OUT/'robots.txt').write_text(f'User-agent: *\nDisallow: /api/\n\nSitemap: {DOM}/sitemap.xml\n')
+        if GH: (OUT/'.nojekyll').write_text(''); print(OUT,n,'pages'); sys.exit()
         shutil.copytree(ROOT/'static/api',OUT/'api'); shutil.copy(ROOT/'rates.json',OUT/'api/rates.json'); shutil.copy(ROOT/'static/htaccess',OUT/'.htaccess')
     print(OUT,n,'pages')
     if MISS: print('НЕМА УКРАЇНСЬКОГО ПЕРЕКЛАДУ:',len(MISS)); Path('/tmp/miss.json').write_text(json.dumps(sorted(MISS),ensure_ascii=False,indent=0))

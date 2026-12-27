@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://phatmos.github.io/plytochnyk-ua/sitemap.xml

@@ -258,3 +258,4 @@ footer .g a:hover,.ck-open:hover,.ftw a:hover{color:#b7c8f7}
 @media(min-width:901px){.hr .hm{transform:translateX(-26px)}}
 @media(min-width:901px){.cfr .hm{transform:translateX(-26px)}}.cgr a b{letter-spacing:-.02em;font-size:clamp(14px,1.150vw,17px)}
 @media(min-width:901px){.cgr a span,.cgr a small{font-size:13.500px;letter-spacing:-.02em}}
+@media(min-width:901px) and (max-width:1160px){.hr .hm,.cfr .hm{transform:translate(-22px,-44px) scale(.8);transform-origin:60% 100%}}

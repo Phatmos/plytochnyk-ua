@@ -215,3 +215,46 @@ dialog.off{width:min(840px,calc(100vw - 24px));overflow:visible;background:none}
 .wiz{min-height:560px}#pop-wiz .wiz{min-height:0}@media(max-width:600px){.wiz{min-height:620px}}
 .msg .btn{color:#fff;margin-top:12px;background:var(--og)}
 @media(min-width:901px){.cfr,.hr{min-height:610px;display:grid;align-items:center}}
+/* ================= v7: спокійна палітра. Помаранчевий лише на головній кнопці й на майстрі ================= */
+:root{--blue:#2345b4;--navy:#11266b;--night:#0a1a4a;--deep:#13297a;--or:#1c3a96;--act:#1c3a96;--cta:#ea5b0c;--og:var(--cta);--bg:linear-gradient(150deg,#2445ab,#152d80 75%);--stone:#f5f2ec;--mist:#f2f4f8}
+em,.hero h1 em,.h-con h1 em,.cal .hd em,.lst h2 em,.h-van h1 em{color:inherit}.hero h1 em{color:#b7c8f7}.h-con h1 em{color:#b7c8f7}.cal .hd em,.lst h2 em{color:var(--blue)}
+.pale{background:var(--mist)}.dark{background:linear-gradient(160deg,#142b7d,#0a1a4a 80%)}
+/* кнопки: пласкі */
+.btn,.btn:hover{background:var(--cta);box-shadow:none}.btn{border-radius:14px}.btn:hover{background:#d44e04;transform:translateY(-1px)}.btn:active{box-shadow:none;transform:none}
+.btn.ln,.btn.ln:hover{box-shadow:inset 0 0 0 1.500px var(--navy)}.btn.ln{background:none;color:var(--navy)}.btn.ln:hover{background:var(--navy);color:#fff}.btn.gh,.btn.gh:hover{box-shadow:inset 0 0 0 1.500px #ffffff8c}.btn.gh{background:none}.btn.gh:hover{background:#fff;color:var(--navy)}
+.bar .btn,.vst .btn,.rmz .btn:not(.ln),.mc .btn,.off.bye .btn{background:var(--navy);box-shadow:none}.bar .btn:hover,.vst .btn:hover,.rmz .btn:not(.ln):hover{background:var(--blue)}.vst .btn{background:#fff;color:var(--navy)}.vst .btn:hover{background:#fff;color:var(--blue)}
+.hero .t .btn:not(.gh){background:#fff;color:var(--navy)}.hero .t .btn:not(.gh):hover{background:#e7edff}
+.go .ic{background:none;color:inherit;width:22px;height:22px;padding:0}.pj .go,.sv .go{color:#fff}
+.tx a:not(.btn),.faq a,.acc a,.qa a,.lead a,.tip a{color:var(--navy);background:#e6ebf7}
+/* форма */
+.hr::before{display:none}.rib{background:var(--navy);transform:none;box-shadow:none;font-size:17px;border-radius:11px}.fc{border-radius:26px;box-shadow:0 30px 60px -28px #06103acc}.fi input{border-width:1.500px;border-color:#d9dee9;background:#f7f8fb}.fi .ic{color:#6b7898}.lf.ok .msg{background:var(--mist)}
+.pil{background:#ffffff1f;color:#fff}.pil .ic{color:#fff}.wrd b{background:#ffffff26}.hero .bg::after{background:linear-gradient(90deg,#0a1a4af5 0,#0a1a4ad9 36%,#0a1a4a66 66%,#0a1a4a4d)}
+.qk [aria-pressed=true]{box-shadow:none}.qk button{background:#ffffffd9;border-radius:15px}.run .qk [aria-pressed=true]::after,.run.viz .szb [aria-pressed=true]::after,.run .skl [aria-pressed=true]::after{height:3px;background:var(--navy)}.run.viz .szb [aria-pressed=true]::after,.run .skl [aria-pressed=true]::after{background:#fff}
+/* картки */
+.svc a{background:var(--mist)}.svc .big,.svc a:hover{background:var(--navy)}.svc a:hover .ar1{background:#fff;color:var(--navy)}.rmt button,.arr button{background:var(--mist)}.arr button{color:var(--navy)}.arr button:hover{background:var(--navy);color:#fff}
+.szb [aria-pressed=true] i{border-color:#9fb4ee}.tick li>.ic{background:#e6ebf7;color:var(--navy)}.band.dark .tick li>.ic,.ty .ic{color:#fff}
+.ba i{width:3px}.ba i::after{background:#fff;color:var(--navy);border:0;width:60px;height:60px;margin:-30px}.ba .r,.ba>span{background:#0a1a4ad9}
+.thumbs [aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--navy)}.pt3:hover i,.pt3[aria-pressed=true] i{background:var(--navy)}.pt3[aria-pressed=true]::before{border-color:#fff}
+.film i,.zig i{background:var(--navy)}.film figure{background:var(--mist)}.film i{box-shadow:0 0 0 6px var(--mist)}.zig::before{background:repeating-linear-gradient(#c5cee4 0 14px,transparent 14px 28px)}.skl [aria-pressed=true]{background:var(--navy)}.skl [aria-pressed=true] i{background:#ffffff26}
+.reels i{background:#ffffff33;box-shadow:inset 0 0 0 2px #fff;backdrop-filter:blur(6px)}
+.stb,.lck small{background:var(--navy)}.lck small{background:#ffffff26}.stb{background:var(--mist)}.cir,.cr4 figure:nth-child(even) .cir{background:linear-gradient(170deg,#eef1f7,#ccd6ee)}
+/* теплі тони → камінь */
+.tip p,.qa>div:nth-child(even),.line5 li:nth-child(even),.tol>div:nth-child(even),.snd li:nth-child(2),.sml{background:var(--stone)}.qa>div,.line5 li,.tol>div,.snd li,.acc details,.posts .pcd{background:var(--mist)}
+.cal,.h-calc{background:var(--stone)}.p-cards .tx,.p-cards .tx:nth-child(even){border-top:0}.acc summary::after{color:var(--navy)}.ptl [aria-pressed=true] i{background:var(--navy)}
+.bcat.c0,.bcat.c2{background:var(--stone)}.bcat.c1{background:var(--mist)}.bcat .sv,.c3 .sv{background:var(--navy)}.c3 .sv{background:#ffffff1a}.tag{background:#e6ebf7;color:var(--navy)}.dots [aria-pressed=true]::before{background:#fff}
+.cgr .c-tg,.cgr .c-ph,.cgr .c-ig,.cgr a{background:#ffffff1a}.cgr a:hover{background:#ffffff33}
+.twn .ic,.exs span{color:#c9d5f8}.twn .al{background:#fff;color:var(--navy)}.cts i{background:#ffffff33;backdrop-filter:blur(6px)}.h-art{background:var(--stone)}.brs{background:var(--mist)}.brs span i:nth-child(2),.brs figcaption i:nth-of-type(2),.seg i:nth-child(2){background:#6f8ad6}
+.av{background:#dfe6f5}.cpn{background:var(--stone);color:var(--navy)}.ar path:hover{fill:#9db4ee}.mkt .we{background:var(--navy)}
+/* заклик унизу */
+.lst{background:var(--stone);color:var(--ink)}.lst::before{background:linear-gradient(#0a1a4a0d 2px,transparent 2px) 0 0/110px 110px,linear-gradient(90deg,#0a1a4a0d 2px,transparent 2px) 0 0/110px 110px}.lsq a,.lsq a:hover{box-shadow:0 14px 30px -18px #0a1a4a66}.lsq a:hover{transform:translateY(-4px)}.lsr a:hover{color:var(--blue)}
+/* розрахунок */
+.wt{background:linear-gradient(150deg,#1d3a99,#11266b)}.wm small{color:#c9d5f8}.wg .on{background:#fff}.opt,.own,.alts button,.wch span{background:var(--mist)}.opt[aria-pressed=true]{background:#e6ebf7;box-shadow:0 0 0 3px var(--navy)}.prv{background:var(--mist);color:var(--navy)}.szp .opt{background:var(--mist)}
+/* вікна, помічник */
+.off .po,.bye .po{background:linear-gradient(150deg,#2445ab,#11266b)}.off .po>strong{color:#dbe4ff}.off .po small{background:#ffffff26}.off .btn,.off.bye .btn{background:var(--cta);box-shadow:none}.nah{color:#dbe4ff}.off .po::before{border-color:#ffffff59}.pht small{background:var(--mist);color:var(--navy)}.pht .nah{color:var(--navy)}
+.hcl .act button{background:var(--navy);color:#fff}.dock a{background:var(--mist)}.dock a:nth-child(2){background:var(--cta)}.hbu{background:var(--navy)}
+footer .g a:hover,.ck-open:hover,.ftw a:hover{color:#b7c8f7}
+.btn.ln{background:#fff}.btn.ln:hover{background:var(--navy)}
+:root{--cta:#cb4902}.btn:hover{background:#b23f00}
+@media(min-width:901px){.hr .hm{transform:translateX(-26px)}}
+@media(min-width:901px){.cfr .hm{transform:translateX(-26px)}}.cgr a b{letter-spacing:-.02em;font-size:clamp(14px,1.150vw,17px)}
+@media(min-width:901px){.cgr a span,.cgr a small{font-size:13.500px;letter-spacing:-.02em}}

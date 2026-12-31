@@ -211,12 +211,12 @@ function autos() {
   ios.forEach(x => x.disconnect()); ios = [];
   $$('[data-auto]').forEach(el => {
     const g = el.dataset.auto, ms = +el.dataset.ms, b = $$(`button[data-b="${g}"]`, el); let on = false, hold = 0;
-    if (b.length < 2 || calm) return;
+    if (b.length < 2 || calm && (g !== 'hr' || matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
     seen(el, v => { on = v; el.classList.toggle('run', v) }); el.style.setProperty('--ms', ms + 'ms');
     el.addEventListener('pointerdown', () => hold = Date.now() + 15000); el.addEventListener('focusin', () => hold = Date.now() + 15000); el.addEventListener('input', () => hold = Date.now() + 15000);
     every(() => { if (!on || Date.now() < hold || el.matches(':hover') && g !== 'hr' || $('dialog[open]') || document.hidden) return; const i = b.findIndex(x => x.getAttribute('aria-pressed') === 'true'), n = (i + 1) % b.length; $$(`[data-b="${g}"]`).forEach(x => x.setAttribute('aria-pressed', x === b[n])); $$(`[data-p="${g}"]`).forEach(x => x.hidden = x.dataset.i !== b[n].value); place(); keep(b[n]) }, ms);
   });
-  reelsUi();
+  reelsUi(); swipes(); dust();
   $$('[data-car]').forEach(c => {
     let on = false, hold = 0; const step = () => (c.children[1]?.offsetLeft - c.children[0]?.offsetLeft) || c.clientWidth, mv = d => { const end = c.scrollLeft + c.clientWidth >= c.scrollWidth - 8; c.scrollTo({ left: d > 0 && end ? 0 : d < 0 && c.scrollLeft < 8 ? c.scrollWidth : c.scrollLeft + d * step(), behavior: calm ? 'auto' : 'smooth' }) };
     const a = $('.arr', c.closest('section')); if (a) $$('button', a).forEach((x, i) => x.onclick = () => { hold = Date.now() + 15000; mv(i ? 1 : -1) });
@@ -353,5 +353,28 @@ if (C.preview) {
   document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || 'wiz' in a.dataset) return; const h = a.getAttribute('href'); if (/^[\w-]+\.html$/.test(h)) { e.preventDefault(); e.stopImmediatePropagation(); cur = h; go(h, true) } }, true);
   addEventListener('hashchange', () => { if (/^#(uk|ru|en)-/.test(location.hash) && file() !== cur) { cur = file(); go(cur) } });
   if (/^#(uk|ru|en)-/.test(location.hash)) { cur = file(); go(cur) }
+}
+// картки, що гортаються пальцем, з крапками; перший екран теж слухає свайп
+function swipes() {
+  $$('[data-sw]').forEach(c => {
+    const d = [...c.nextElementSibling.children], up = () => { const l = c.getBoundingClientRect().left; let n = 0, m = 1e9; [...c.children].forEach((x, i) => { const v = Math.abs(x.getBoundingClientRect().left - l - 18); if (v < m) { m = v; n = i } }); if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 4) n = d.length - 1; d.forEach((x, i) => x.classList.toggle('on', i === n)) };
+    c.addEventListener('scroll', up, { passive: true }); up();
+  });
+  const h = $('.hero[data-auto]'); if (!h) return; let x0 = null, y0 = 0;
+  h.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true });
+  h.addEventListener('touchend', e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0; if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(t.clientY - y0)) { const b = $$('.qk button', h), i = b.findIndex(z => z.getAttribute('aria-pressed') === 'true'); b[(i + (dx < 0 ? 1 : -1) + b.length) % b.length].click() } x0 = null }, { passive: true });
+}
+// золотий пил на першому екрані; спить, коли екран не видно
+function dust() {
+  const c = $('canvas.dust'); if (!c || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const g = c.getContext('2d'), k = Math.min(2, devicePixelRatio || 1); let w, h, on = false, raf = 0;
+  const size = () => { w = c.clientWidth; h = c.clientHeight; c.width = w * k; c.height = h * k; g.setTransform(k, 0, 0, k, 0, 0) }; size(); addEventListener('resize', size);
+  const p = Array.from({ length: innerWidth < 700 ? 34 : 70 }, () => ({ x: Math.random(), y: Math.random(), r: .5 + Math.random() * 1.5, v: .00012 + Math.random() * .0003, f: Math.random() * 6.3, s: .0008 + Math.random() * .0018 }));
+  const draw = t => {
+    if (!on || !c.isConnected) { raf = 0; return } g.clearRect(0, 0, w, h);
+    p.forEach(q => { q.y -= q.v; if (q.y < -.02) { q.y = 1.02; q.x = Math.random() } const a = Math.pow(.5 + .5 * Math.sin(t * q.s + q.f), 3), x = (q.x + Math.sin(t * .0002 + q.f) * .012) * w, y = q.y * h; g.globalAlpha = a * .85; g.fillStyle = '#ffe3a0'; g.beginPath(); g.arc(x, y, q.r, 0, 6.3); g.fill(); if (a > .8 && q.r > 1.3) { const z = q.r * 5 * a; g.fillRect(x - z, y - .3, z * 2, .6); g.fillRect(x - .3, y - z, .6, z * 2) } });
+    raf = requestAnimationFrame(draw);
+  };
+  new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(draw) }).observe(c);
 }
 }

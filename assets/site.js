@@ -15,22 +15,22 @@ function estimate(v) {
   return { work, extra, mat, total: work + extra + mat, stock: v.area * (['diagonal', 'herringbone'].includes(v.pattern) ? 1.15 : 1.1) };
 }
 const ROOM = {
-  bath: { img: 's-bath', sz: [[1.7, 1.7], [2.5, 2], [3.5, 2.6]], f: [['L', 1, 6, .1, 2.5], ['Wd', 1, 6, .1, 2], ['H', 2, 3.6, .1, 2.6]], area: s => 2 * (s.L + s.Wd) * s.H - 1.6 + s.L * s.Wd, cut: 0, holes: 5, on: ['sock', 'cut'] },
-  kitchen: { img: 's-kitchen', sz: [[2.4], [3], [4.2]], f: [['L', 1, 8, .1, 3], ['H', .5, 2.8, .1, .6]], area: s => s.L * s.H, cut: 0, holes: 3, on: ['sock'] },
-  floor: { img: 's-living', sz: [[4, 3], [5, 4], [7, 5]], f: [['L', 1, 20, .5, 5], ['Wd', 1, 20, .5, 4]], area: s => s.L * s.Wd, cut: 0, holes: 0 },
-  stairs: { img: 's-stairs', sz: [[8], [12], [16]], f: [['n', 3, 40, 1, 12], ['Wd', .6, 3, .1, 1]], area: s => s.n * s.Wd * .47, cut: s => Math.round(s.n * s.Wd), holes: 0 },
+  bath: { img: 'l-marble', sz: [[1.7, 1.7], [2.5, 2], [3.5, 2.6]], f: [['L', 1, 6, .1, 2.5], ['Wd', 1, 6, .1, 2], ['H', 2, 3.6, .1, 2.6]], area: s => 2 * (s.L + s.Wd) * s.H - 1.6 + s.L * s.Wd, cut: 0, holes: 5, on: ['sock', 'cut'] },
+  kitchen: { img: 'w-kitchen', sz: [[2.4], [3], [4.2]], f: [['L', 1, 8, .1, 3], ['H', .5, 2.8, .1, .6]], area: s => s.L * s.H, cut: 0, holes: 3, on: ['sock'] },
+  floor: { img: 'l-gap', sz: [[4, 3], [5, 4], [7, 5]], f: [['L', 1, 20, .5, 5], ['Wd', 1, 20, .5, 4]], area: s => s.L * s.Wd, cut: 0, holes: 0 },
+  stairs: { img: 'w-step', sz: [[8], [12], [16]], f: [['n', 3, 40, 1, 12], ['Wd', .6, 3, .1, 1]], area: s => s.n * s.Wd * .47, cut: s => Math.round(s.n * s.Wd), holes: 0 },
   outdoor: { img: 'stairs-koncha', sz: [[3, 2], [5, 3], [6.5, 4]], f: [['L', 1, 20, .5, 5], ['Wd', 1, 20, .5, 3]], area: s => s.L * s.Wd, cut: 4, holes: 0 },
-  house: { img: 's-sink', sz: null, f: [['A', 20, 400, 5, 90]], area: s => s.A, cut: 12, holes: 24 },
+  house: { img: 'w-lounge', sz: null, f: [['A', 20, 400, 5, 90]], area: s => s.A, cut: 12, holes: 24 },
 };
 const key1 = () => st.room === 'stairs' ? 'n' : 'L', near = () => { const z = ROOM[st.room].sz; let b = 0; z.forEach((q, i) => { if (Math.abs(q[0] - st[key1()]) < Math.abs(z[b][0] - st[key1()])) b = i }); return b };
-const pic = (n, w = 480, h = 300) => `<img src="${C.img}${n}-400.webp" alt="" width="${w}" height="${h}">`;
+const pic = (n, w = 480, h = 300) => n[0] === 'l' && !calm && !navigator.connection?.saveData ? `<video muted loop playsinline autoplay poster="${C.img}${n}-400.webp" src="${C.img.replace('img/', 'live/')}${n.slice(2)}.mp4" width="${w}" height="${h}" aria-hidden="true"></video>` : `<img src="${C.img}${n}-400.webp" alt="" width="${w}" height="${h}">`;
 const FMT = [['std', 60, 60], ['f120', 60, 120], ['slab', 120, 240], ['mosaic', 6, 6]];
-const PAT = ['straight', 'offset', 'diagonal', 'herringbone'], FIM = { std: 'f-std', f120: 'f-f120', slab: 'f-slab', mosaic: 's-mosaic' };
+const PAT = ['straight', 'offset', 'diagonal', 'herringbone'], FIM = { std: 'f-std', f120: 'f-f120', slab: 'f-slab', mosaic: 'l-hamam' };
 let st;
 // що можна додати: ключ, фото, скільки додає запилу, отворів, відкосів
-const EXT = { sock: ['f-socket', 0, 3, 0], inst: ['f-flush', 0, 3, 0], niche: ['f-niche', 3, 0, 0], hatch: ['f-hatch', 0, 1, 0], cut: ['mitre-corner', 3, 0, 0], ep: ['s-white', 0, 0, 0], rev: ['mitre-sill', 0, 0, 5], warm: ['s-living', 0, 0, 0], light: ['stairs-pechersk', 0, 0, 0] };
+const EXT = { sock: ['f-socket', 0, 3, 0], inst: ['f-flush', 0, 3, 0], niche: ['f-niche', 3, 0, 0], hatch: ['f-hatch', 0, 1, 0], cut: ['o-step-corner', 3, 0, 0], ep: ['o-marble-grout', 0, 0, 0], rev: ['mitre-sill', 0, 0, 5], warm: ['o-pool-heat', 0, 0, 0], light: ['stairs-pechersk', 0, 0, 0] };
 const EXR = { bath: ['sock', 'cut', 'inst', 'niche', 'hatch', 'ep'], kitchen: ['sock', 'rev', 'ep'], floor: ['warm', 'cut', 'ep'], stairs: ['light', 'ep'], outdoor: ['light', 'ep'], house: ['inst', 'niche', 'warm', 'rev', 'ep'] };
-const BAS = { new: 's-laser2', old: 'kitchen-before', raw: 's-laser', dk: 's-tape' };
+const BAS = { new: 'o-screed', old: 'kitchen-before', raw: 'o-pool-raw', dk: 'o-pool-laser' };
 function applyEx() { const c = ROOM[st.room], z = typeof c.cut === 'function' ? c.cut(st) : c.cut; st.cut = z + sum1(1); st.holes = c.holes + sum1(2); st.rev = sum1(3); st.ep = st.ex.includes('ep') }
 const sum1 = i => st.ex.reduce((a, k) => a + EXT[k][i], 0);
 const seed = () => ({ ex: [], base: '', step: 1, room: '', fmt: 'f120', pat: 'straight', ep: false, mt: true, rev: 0 });
@@ -46,15 +46,15 @@ function drawWiz(box, dir = 1) {
   if (st.step === 1) b = `<div class="opts pics">${Object.keys(ROOM).map(k => card(k, st.room === k, pic(ROOM[k].img) + `<b>${T[k]}</b>`)).join('')}</div>`;
   if (st.step === 2) {
     const c = ROOM[st.room], u = st.room === 'stairs' ? ' ' + T.stp : ' ' + T.m;
-    b = (c.sz ? `<div class="opts szp">${c.sz.map((z, i) => `<button type="button" class="opt" data-size="${z}" aria-pressed="${near() === i}">${pic('r-' + st.room + '-' + i, 480, 374)}<b>${T['S' + (i + 1)]}</b><small>${z.map(dec).join(' × ')}${u}</small></button>`).join('')}</div>` : `<div class="hs1">${pic('s-living')}<p>${T.hsn}</p></div>`)
+    b = (c.sz ? `<div class="opts szp">${c.sz.map((z, i) => `<button type="button" class="opt" data-size="${z}" aria-pressed="${near() === i}">${pic('r-' + st.room + '-' + i, 480, 374)}<b>${T['S' + (i + 1)]}</b><small>${z.map(dec).join(' × ')}${u}</small></button>`).join('')}</div>` : `<div class="hs1">${pic('w-lounge')}<p>${T.hsn}</p></div>`)
       + `<div class="own opn"><b>${T.own}</b><div class="szs">${c.f.map(([k, a, z, p]) => `<label class="sz" for="w-${k}"><span>${T[k]}<output id="wo-${k}"></output></span><input id="w-${k}" data-s="${k}" type="range" min="${a}" max="${z}" step="${p}" value="${st[k]}"></label>`).join('')}</div></div>`;
   }
   if (st.step === 3) b = `<div class="opts fm">${FMT.filter(f => f[0] !== 'mosaic' || ['bath', 'kitchen'].includes(st.room)).map(([k]) => card(k, st.fmt === k, `${pic(FIM[k])}<b>${S.fm[k]}</b><small>${T['f_' + k]}</small>`)).join('')}</div>`;
   if (st.step === 4) b = `<div class="opts fm">${(st.fmt === 'slab' ? PAT.slice(0, 2) : PAT).map(k => card(k, st.pat === k, `${pic('r-p-' + k)}<b>${S.pt[k]}</b><small>${T['p_' + k]}</small>`)).join('')}</div>`;
   const tiny = () => area() < C.minArea && st.room !== 'kitchen' && st.room !== 'stairs' ? `<p class="sml">${T.small}</p>` : '';
-  const chips = () => `<div class="wch"><span>${pic(ROOM[st.room].sz ? 'r-' + st.room + '-' + near() : 's-living')}${T[st.room]}, ${dec(area())} ${S.sqm}</span><span>${pic(FIM[st.fmt])}${S.fm[st.fmt]}</span>${st.fmt === 'mosaic' ? '' : `<span>${pic('r-p-' + st.pat)}${S.pt[st.pat]}</span>`}</div>`;
+  const chips = () => `<div class="wch"><span>${pic(ROOM[st.room].sz ? 'r-' + st.room + '-' + near() : 'w-lounge')}${T[st.room]}, ${dec(area())} ${S.sqm}</span><span>${pic(FIM[st.fmt])}${S.fm[st.fmt]}</span>${st.fmt === 'mosaic' ? '' : `<span>${pic('r-p-' + st.pat)}${S.pt[st.pat]}</span>`}</div>`;
   if (st.step === 5) b = `<div class="opts pics exo">${EXR[st.room].map(k => `<button type="button" class="opt mul" data-ex="${k}" aria-pressed="${st.ex.includes(k)}">${pic(EXT[k][0])}<b>${T['x_' + k]}</b><i aria-hidden="true"></i></button>`).join('')}</div>`;
-  if (st.step === 6) b = `<div class="opts fm">${Object.keys(BAS).map(k => card(k, st.base === k, `${pic(BAS[k])}<b>${T['b_' + k]}</b>`)).join('')}</div>`;
+  if (st.step === 6) b = `<div class="opts fm bas6">${Object.keys(BAS).map(k => card(k, st.base === k, `${pic(BAS[k])}<b>${T['b_' + k]}</b>`)).join('')}</div>`;
   if (st.step === 7) b = `${tiny()}<div class="res"><div>${chips()}<div class="lck" aria-hidden="true"><b>88 888 ${S.uah}</b><small>${T.lk1}</small></div></div><div class="r2"></div></div>`;
   if (st.step === 8) {
     const v = val(), e = estimate(v), alt = ['std', 'f120', 'slab'].filter(k => k !== st.fmt);
@@ -209,6 +209,7 @@ const keep = x => { const r = x.parentElement; if (r.scrollWidth > r.clientWidth
 /* ---------- рілси й фото ---------- */
 let mus = false, lastReel = null;
 function reelsUi() {
+  if (!calm && !navigator.connection?.saveData) $$('video[data-live]').forEach(v => seen(v, on => { if (on) { v.muted = true; if (!v.src) v.src = v.dataset.live; v.play().catch(() => 0) } else v.pause() }, { threshold: .15 }));
   // прев'ю без звуку, лише поки картку видно
   if (!calm && !navigator.connection?.saveData) $$('.rl').forEach(c => seen(c, v => {
     let m = $('video', c);
@@ -217,9 +218,9 @@ function reelsUi() {
   }, { threshold: .6 }));
 }
 function openReel(btn) {
-  const d = $('#pop-reel'), box = $('.rvs', d), cs = [...btn.closest('.car').children], tpl = $('#tpl-reel'); $$('.rl video').forEach(v => v.pause()); lastReel = btn; box.innerHTML = '';
+  const d = $('#pop-reel'), box = $('.rvs', d), cs = [...btn.closest('.car').children], tpl = $('#tpl-reel'); if ('voice' in btn.dataset) mus = true; $$('.rl video').forEach(v => v.pause()); lastReel = btn; box.innerHTML = '';
   cs.forEach(c => {
-    const n = tpl.content.firstElementChild.cloneNode(true), v = $('video', n); v.poster = $('img', c).src; v.dataset.src = c.dataset.v; $('.rvb b', n).textContent = $('b', c).textContent;
+    const n = tpl.content.firstElementChild.cloneNode(true), v = $('video', n); v.poster = $('img', c).src; v.dataset.src = c.dataset.v; if (c.dataset.sub) { const k = document.createElement('track'), u = $('.sub1', n); k.kind = 'captions'; k.src = c.dataset.sub; k.default = true; v.append(k); k.track.mode = 'hidden'; k.track.oncuechange = () => { const q = k.track.activeCues?.[0]; u.textContent = q ? q.text : ''; u.hidden = !q } } $('.rvb b', n).textContent = $('b', c).textContent;
     const l = $('.pl', n); c.dataset.ln ? l.href = c.dataset.ln : l.remove();
     v.ontimeupdate = () => $('.pg b', n).style.transform = `scaleX(${v.currentTime / v.duration || 0})`;
     v.onclick = () => { v.paused ? v.play() : v.pause(); n.classList.toggle('pau', v.paused) };
@@ -237,8 +238,8 @@ function openReel(btn) {
 }
 function openShot(btn) {
   const d = $('#pop-lb'), box = $('.lbs', d), cs = $$('[data-lb]', btn.closest('[data-lbs]')); box.innerHTML = '';
-  cs.forEach(c => { const n = document.createElement('div'), i = new Image; i.loading = 'lazy'; i.decoding = 'async'; i.alt = c.dataset.c; i.src = c.dataset.lb; n.append(i); box.append(n) });
-  const cap = () => { const n = Math.round(box.scrollLeft / box.clientWidth), c = cs[n]; if (c) $('.lbc', d).innerHTML = `<b>${n + 1} / ${cs.length}</b>` + c.dataset.c.replace(/</g, '&lt;') };
+  cs.forEach(c => { const n = document.createElement('div'), i = new Image; i.loading = 'lazy'; i.decoding = 'async'; i.alt = c.dataset.c; i.src = c.dataset.lb; if (c.dataset.lv) { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.poster = c.dataset.lb; v.preload = 'none'; v.dataset.s = c.dataset.lv; n.append(v) } else n.append(i); box.append(n) });
+  const cap = () => { const n = Math.round(box.scrollLeft / box.clientWidth), c = cs[n]; $$('video', box).forEach(v => { const on = v.parentElement === box.children[n]; if (on) { if (!v.src) v.src = v.dataset.s; v.play().catch(() => 0) } else v.pause() }); if (c) $('.lbc', d).innerHTML = `<b>${n + 1} / ${cs.length}</b>` + c.dataset.c.replace(/</g, '&lt;') };
   d.showModal(); box.scrollLeft = cs.indexOf(btn) * box.clientWidth; cap(); box.onscroll = cap;
   const mv = k => box.scrollBy({ left: k * box.clientWidth, behavior: calm ? 'auto' : 'smooth' });
   $$('[data-ld]', d).forEach(b => b.onclick = () => mv(+b.dataset.ld));

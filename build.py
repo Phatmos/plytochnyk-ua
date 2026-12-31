@@ -47,13 +47,15 @@ def url(l,k):
     return f"{l}-{k.replace('_','-')}.html" if PRE else BASE+path(l,k)
 A='' if PRE else BASE+'/'
 import hashlib; VER=hashlib.md5((ROOT/'static/site.css').read_bytes()+(ROOT/'static/site.js').read_bytes()).hexdigest()[:8] # щоб браузер не тримав старі стилі
+EVE=dict(pool='o-pool',lounge='o-pool-lounge',step='o-step-tape2',shower='o-shower-dark',gold='bath-gold',kitchen='kitchen-after',corner='o-black-corner',grate='o-grate-fit',black='o-black',marble='bath-marble',outstep='o-outstep') # вечірні версії кадрів g-*
 def img(n,i,sizes='(max-width:820px) 100vw, 50vw',eager=False,alt=None):
     import cv2
     h,w=DIM.setdefault(n,cv2.imread(str(ROOT/f'assets/img/{n}.webp')).shape[:2])
+    if n[:2]=='g-' and alt is None: alt=re.search(r'alt="([^"]*)"',img(EVE[n[2:]],i))[1] # підпис беремо від денного кадру
     if n[:2]=='l-': return f'<video class="lvv" muted loop playsinline preload="none" poster="{A}assets/img/{n}.webp" data-live="{A}assets/live/{n[2:]}.mp4" width="{w}" height="{h}" role="img" aria-label="{esc(T(L[i]).x(*PHC[n]))}"></video>'
     return f'<img src="{A}assets/img/{n}.webp" srcset="{A}assets/img/{n}-400.webp 480w, {f'{A}assets/img/{n}-860.webp 860w, ' if w>860 and not PRE else ''}{A}assets/img/{n}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{esc(((T('uk') if i==0 else T('ru') if i==1 else T('en')).x(*A2[n]) if n in A2 else IMG[n][i]) if alt is None else alt)}"'+(' fetchpriority="high">' if eager else ' loading="lazy" decoding="async">')
 DIM={}
-LOGO='<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M0 0h17v17H0zM0 19h17v17H0zM19 19h17v17H19z"/><path fill="#d8b88c" d="M19 0h8l9 9v8H19z"/></svg>'
+LOGO='<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M0 0h17v17H0zM0 19h17v17H0zM19 19h17v17H19z"/><path fill="#e3b768" d="M19 0h8l9 9v8H19z"/></svg>'
 def inline(s,l):
     s=esc(s).replace('&#x27;',"'").replace('&quot;','"')
     s=re.sub(r'\[\[(\w+)\|(.+?)\]\]',lambda m:f'<a href="{url(l,m[1])}">{m[2]}</a>',s)

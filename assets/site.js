@@ -15,20 +15,38 @@ function estimate(v) {
   return { work, extra, mat, total: work + extra + mat, stock: v.area * (['diagonal', 'herringbone'].includes(v.pattern) ? 1.15 : 1.1) };
 }
 const ROOM = {
-  bath: { img: 'l-marble', sz: [[1.7, 1.7], [2.5, 2], [3.5, 2.6]], f: [['L', 1, 6, .1, 2.5], ['Wd', 1, 6, .1, 2], ['H', 2, 3.6, .1, 2.6]], area: s => 2 * (s.L + s.Wd) * s.H - 1.6 + s.L * s.Wd, cut: 0, holes: 5, on: ['sock', 'cut'] },
+  bath: { img: 'bath-marble', sz: [[1.7, 1.7], [2.5, 2], [3.5, 2.6]], f: [['L', 1, 6, .1, 2.5], ['Wd', 1, 6, .1, 2], ['H', 2, 3.6, .1, 2.6]], area: s => 2 * (s.L + s.Wd) * s.H - 1.6 + s.L * s.Wd, cut: 0, holes: 5, on: ['sock', 'cut'] },
   kitchen: { img: 'w-kitchen', sz: [[2.4], [3], [4.2]], f: [['L', 1, 8, .1, 3], ['H', .5, 2.8, .1, .6]], area: s => s.L * s.H, cut: 0, holes: 3, on: ['sock'] },
-  floor: { img: 'l-gap', sz: [[4, 3], [5, 4], [7, 5]], f: [['L', 1, 20, .5, 5], ['Wd', 1, 20, .5, 4]], area: s => s.L * s.Wd, cut: 0, holes: 0 },
+  floor: { img: 'w-pool', sz: [[4, 3], [5, 4], [7, 5]], f: [['L', 1, 20, .5, 5], ['Wd', 1, 20, .5, 4]], area: s => s.L * s.Wd, cut: 0, holes: 0 },
   stairs: { img: 'w-step', sz: [[8], [12], [16]], f: [['n', 3, 40, 1, 12], ['Wd', .6, 3, .1, 1]], area: s => s.n * s.Wd * .47, cut: s => Math.round(s.n * s.Wd), holes: 0 },
   outdoor: { img: 'stairs-koncha', sz: [[3, 2], [5, 3], [6.5, 4]], f: [['L', 1, 20, .5, 5], ['Wd', 1, 20, .5, 3]], area: s => s.L * s.Wd, cut: 4, holes: 0 },
   house: { img: 'w-lounge', sz: null, f: [['A', 20, 400, 5, 90]], area: s => s.A, cut: 12, holes: 24 },
 };
 const key1 = () => st.room === 'stairs' ? 'n' : 'L', near = () => { const z = ROOM[st.room].sz; let b = 0; z.forEach((q, i) => { if (Math.abs(q[0] - st[key1()]) < Math.abs(z[b][0] - st[key1()])) b = i }); return b };
-const pic = (n, w = 480, h = 300) => n[0] === 'l' && !calm && !navigator.connection?.saveData ? `<video muted loop playsinline autoplay poster="${C.img}${n}-400.webp" src="${C.img.replace('img/', 'live/')}${n.slice(2)}.mp4" width="${w}" height="${h}" aria-hidden="true"></video>` : `<img src="${C.img}${n}-400.webp" alt="" width="${w}" height="${h}">`;
+// схеми замість картинок: розмір кімнати, формат, розкладка
+const dia = n => {
+  const [k, a, b] = n.split(':'), W0 = 240, H0 = 150; let o = '';
+  const sq = (x, y, w, h) => `<path d="M${x} ${y}h${w}v${h}h${-w}z"/>`;
+  if (k === 'sz') { const [w, h] = { std: [30, 30], f120: [30, 60], slab: [60, 120] }[a], top = 135 - Math.floor(120 / h) * h; for (let x = 30; x + w <= 210; x += w) for (let y = top; y + h <= 135; y += h) o += sq(x, y, w, h) }
+  if (k === 'pat') {
+    if (a === 'straight') for (let x = 0; x < W0; x += 48) for (let y = -9; y < H0; y += 24) o += sq(x, y, 48, 24);
+    if (a === 'offset') for (let y = -9, i = 0; y < H0; y += 24, i++) for (let x = -(i % 3) * 16; x < W0; x += 48) o += sq(x, y, 48, 24);
+    if (a === 'diagonal') { for (let x = -120; x < 360; x += 34) for (let y = -120; y < 270; y += 34) o += sq(x, y, 34, 34); o = `<g transform="rotate(45 120 75)">${o}</g>` }
+    if (a === 'herringbone') { for (let i = -14; i < 22; i++) for (let m = -8; m < 10; m++) { const x = i * 16 + m * 32, y = i * 16 - m * 32; if (x > -110 && x < 330 && y > -110 && y < 250) o += sq(x, y, 48, 16) + sq(x, y + 16, 16, 48) } o = `<g transform="rotate(-45 120 75)">${o}</g>` }
+  }
+  if (k === 'plan') {
+    const z = ROOM[a].sz[b];
+    if (a === 'stairs') { const c = z[0], w = 170 / c, h = 100 / c; let d = 'M35 125'; for (let i = 0; i < c; i++) d += `v${-h}h${w}`; o = `<path d="${d}V125z"/>` }
+    else { const m = Math.max(...ROOM[a].sz.map(q => q[0])), u = 180 / m, w = z[0] * u, h = (z[1] || .6 * m / 3) * u; o = sq((W0 - w) / 2, (H0 - h) / 2, w, h).replace('<path', '<path class="s"') }
+  }
+  return `<svg class="dia" viewBox="0 0 ${W0} ${H0}" aria-hidden="true">${o}</svg>`;
+};
+const pic = (n, w = 480, h = 300) => n.includes(':') ? dia(n) : n[0] === 'l' && !calm && !navigator.connection?.saveData ? `<video muted loop playsinline autoplay poster="${C.img}${n}-400.webp" src="${C.img.replace('img/', 'live/')}${n.slice(2)}.mp4" width="${w}" height="${h}" aria-hidden="true"></video>` : `<img src="${C.img}${n}-400.webp" alt="" width="${w}" height="${h}">`;
 const FMT = [['std', 60, 60], ['f120', 60, 120], ['slab', 120, 240], ['mosaic', 6, 6]];
-const PAT = ['straight', 'offset', 'diagonal', 'herringbone'], FIM = { std: 'f-std', f120: 'f-f120', slab: 'f-slab', mosaic: 'l-hamam' };
+const PAT = ['straight', 'offset', 'diagonal', 'herringbone'], FIM = { std: 'sz:std', f120: 'sz:f120', slab: 'sz:slab', mosaic: 'bath-terrazzo' };
 let st;
 // що можна додати: ключ, фото, скільки додає запилу, отворів, відкосів
-const EXT = { sock: ['f-socket', 0, 3, 0], inst: ['f-flush', 0, 3, 0], niche: ['f-niche', 3, 0, 0], hatch: ['f-hatch', 0, 1, 0], cut: ['o-step-corner', 3, 0, 0], ep: ['o-marble-grout', 0, 0, 0], rev: ['mitre-sill', 0, 0, 5], warm: ['o-pool-heat', 0, 0, 0], light: ['stairs-pechersk', 0, 0, 0] };
+const EXT = { sock: ['w-kitchen', 0, 3, 0], inst: ['bath-marble', 0, 3, 0], niche: ['bath-terrazzo', 3, 0, 0], hatch: ['bath-irpin', 0, 1, 0], cut: ['o-step-corner', 3, 0, 0], ep: ['o-marble-grout', 0, 0, 0], rev: ['mitre-sill', 0, 0, 5], warm: ['o-pool-heat', 0, 0, 0], light: ['stairs-koncha', 0, 0, 0] };
 const EXR = { bath: ['sock', 'cut', 'inst', 'niche', 'hatch', 'ep'], kitchen: ['sock', 'rev', 'ep'], floor: ['warm', 'cut', 'ep'], stairs: ['light', 'ep'], outdoor: ['light', 'ep'], house: ['inst', 'niche', 'warm', 'rev', 'ep'] };
 const BAS = { new: 'o-screed', old: 'kitchen-before', raw: 'o-pool-raw', dk: 'o-pool-laser' };
 function applyEx() { const c = ROOM[st.room], z = typeof c.cut === 'function' ? c.cut(st) : c.cut; st.cut = z + sum1(1); st.holes = c.holes + sum1(2); st.rev = sum1(3); st.ep = st.ex.includes('ep') }
@@ -46,13 +64,13 @@ function drawWiz(box, dir = 1) {
   if (st.step === 1) b = `<div class="opts pics">${Object.keys(ROOM).map(k => card(k, st.room === k, pic(ROOM[k].img) + `<b>${T[k]}</b>`)).join('')}</div>`;
   if (st.step === 2) {
     const c = ROOM[st.room], u = st.room === 'stairs' ? ' ' + T.stp : ' ' + T.m;
-    b = (c.sz ? `<div class="opts szp">${c.sz.map((z, i) => `<button type="button" class="opt" data-size="${z}" aria-pressed="${near() === i}">${pic('r-' + st.room + '-' + i, 480, 374)}<b>${T['S' + (i + 1)]}</b><small>${z.map(dec).join(' × ')}${u}</small></button>`).join('')}</div>` : `<div class="hs1">${pic('w-lounge')}<p>${T.hsn}</p></div>`)
+    b = (c.sz ? `<div class="opts szp">${c.sz.map((z, i) => `<button type="button" class="opt" data-size="${z}" aria-pressed="${near() === i}">${pic(`plan:${st.room}:${i}`)}<b>${T['S' + (i + 1)]}</b><small>${z.map(dec).join(' × ')}${u}</small></button>`).join('')}</div>` : `<div class="hs1">${pic('w-lounge')}<p>${T.hsn}</p></div>`)
       + `<div class="own opn"><b>${T.own}</b><div class="szs">${c.f.map(([k, a, z, p]) => `<label class="sz" for="w-${k}"><span>${T[k]}<output id="wo-${k}"></output></span><input id="w-${k}" data-s="${k}" type="range" min="${a}" max="${z}" step="${p}" value="${st[k]}"></label>`).join('')}</div></div>`;
   }
   if (st.step === 3) b = `<div class="opts fm">${FMT.filter(f => f[0] !== 'mosaic' || ['bath', 'kitchen'].includes(st.room)).map(([k]) => card(k, st.fmt === k, `${pic(FIM[k])}<b>${S.fm[k]}</b><small>${T['f_' + k]}</small>`)).join('')}</div>`;
-  if (st.step === 4) b = `<div class="opts fm">${(st.fmt === 'slab' ? PAT.slice(0, 2) : PAT).map(k => card(k, st.pat === k, `${pic('r-p-' + k)}<b>${S.pt[k]}</b><small>${T['p_' + k]}</small>`)).join('')}</div>`;
+  if (st.step === 4) b = `<div class="opts fm">${(st.fmt === 'slab' ? PAT.slice(0, 2) : PAT).map(k => card(k, st.pat === k, `${pic('pat:' + k)}<b>${S.pt[k]}</b><small>${T['p_' + k]}</small>`)).join('')}</div>`;
   const tiny = () => area() < C.minArea && st.room !== 'kitchen' && st.room !== 'stairs' ? `<p class="sml">${T.small}</p>` : '';
-  const chips = () => `<div class="wch"><span>${pic(ROOM[st.room].sz ? 'r-' + st.room + '-' + near() : 'w-lounge')}${T[st.room]}, ${dec(area())} ${S.sqm}</span><span>${pic(FIM[st.fmt])}${S.fm[st.fmt]}</span>${st.fmt === 'mosaic' ? '' : `<span>${pic('r-p-' + st.pat)}${S.pt[st.pat]}</span>`}</div>`;
+  const chips = () => `<div class="wch"><span>${pic(ROOM[st.room].sz ? `plan:${st.room}:${near()}` : 'w-lounge')}${T[st.room]}, ${dec(area())} ${S.sqm}</span><span>${pic(FIM[st.fmt])}${S.fm[st.fmt]}</span>${st.fmt === 'mosaic' ? '' : `<span>${pic('pat:' + st.pat)}${S.pt[st.pat]}</span>`}</div>`;
   if (st.step === 5) b = `<div class="opts pics exo">${EXR[st.room].map(k => `<button type="button" class="opt mul" data-ex="${k}" aria-pressed="${st.ex.includes(k)}">${pic(EXT[k][0])}<b>${T['x_' + k]}</b><i aria-hidden="true"></i></button>`).join('')}</div>`;
   if (st.step === 6) b = `<div class="opts fm bas6">${Object.keys(BAS).map(k => card(k, st.base === k, `${pic(BAS[k])}<b>${T['b_' + k]}</b>`)).join('')}</div>`;
   if (st.step === 7) b = `${tiny()}<div class="res"><div>${chips()}<div class="lck" aria-hidden="true"><b>88 888 ${S.uah}</b><small>${T.lk1}</small></div></div><div class="r2"></div></div>`;
@@ -62,7 +80,7 @@ function drawWiz(box, dir = 1) {
 <details class="own"${st.det ? ' open' : ''}><summary>${T.det}</summary><div class="dts">${[['cut', 'm'], ['holes', 'pcs'], ['rev', 'm']].map(([k, u]) => `<div class="dt"><span>${T[k]}<small>${T[k + 's']}</small></span><div class="stp1"><button type="button" data-d="${k},-1" aria-label="−1 ${T[k]}">−</button><output id="w-${k}">${st[k] || 0} ${T[u]}</output><button type="button" data-d="${k},1" aria-label="+1 ${T[k]}">+</button></div></div>`).join('')}${[['ep', 'eps'], ['mt', 'mts']].map(([k, d]) => `<label class="dt tg1" for="w-${k}"><span>${T[k]}<small>${T[d]}</small></span><input type="checkbox" role="switch" id="w-${k}" data-t="${k}" ${st[k] ? 'checked' : ''}></label>`).join('')}</div></details></div></div>`;
   }
   const nav = st.step === 8 ? `<button type="button" class="btn ln" data-go="0">${T.again}</button>` : `${st.step > 1 ? `<button type="button" class="bk1" data-go="-1">${svg('back')}${T.back}</button>` : ''}${st.step > 1 && st.step < 7 && st.step !== 6 ? `<button type="button" class="btn" data-go="1">${T.next} ${svg('next')}</button>` : ''}`;
-  box.innerHTML = `<div class="wt"><img class="wmm" src="${C.img}maister-bust.webp" alt="" width="520" height="674"><div class="wm"><div>${st.step < 8 ? `<small>${T.step} ${pos + 1} / ${n6}</small>` : ''}<h2 class="h3" tabindex="-1">${st.step === 2 && !ROOM[st.room].sz ? T.q2h : st.step === 8 && st.who ? esc(T.q8n.replace('{n}', st.who)) : T['q' + st.step]}</h2><p>${T['s' + st.step]}</p></div></div><ol class="wg">${s.slice(0, n6).map((x, i) => `<li class="${i <= pos ? 'on' : ''}"></li>`).join('')}</ol></div><div class="wb ${dir > 0 ? 'fw' : 'bk'}">${b}</div>${nav ? `<div class="wf">${nav}</div>` : ''}`;
+  box.innerHTML = `<div class="wt"><div class="wm"><div>${st.step < 8 ? `<small>${T.step} ${pos + 1} / ${n6}</small>` : ''}<h2 class="h3" tabindex="-1">${st.step === 2 && !ROOM[st.room].sz ? T.q2h : st.step === 8 && st.who ? esc(T.q8n.replace('{n}', st.who)) : T['q' + st.step]}</h2><p>${T['s' + st.step]}</p></div></div><ol class="wg">${s.slice(0, n6).map((x, i) => `<li class="${i <= pos ? 'on' : ''}"></li>`).join('')}</ol></div><div class="wb ${dir > 0 ? 'fw' : 'bk'}">${b}</div>${nav ? `<div class="wf">${nav}</div>` : ''}`;
   if (st.step === 1 && last() && paid()) { const p = document.createElement('button'); p.type = 'button'; p.className = 'prv'; p.dataset.prv = ''; p.textContent = T.prv; $('.wb', box).append(p) }
   if (st.step === 7) { const t = $('#tpl-q'); $('.r2', box).append(t.content.cloneNode(true)); $('#calc-data', box).value = JSON.stringify(val()); $('.nt', box).value = [T[st.room], st.ex.map(k => T['x_' + k]).join(', '), st.base ? T['b_' + st.base] : ''].filter(Boolean).join(' / '); loading(box); initForms(box); $('form', box).addEventListener('lead', e => { store.set('pua-lead', '1'); st.note = e.detail.text; st.link = e.detail.link; st.who = e.detail.name; st.step = 8; store.set('pua-last', JSON.stringify(st)); drawWiz(box); $('h2', box).focus({ preventScroll: true }); const d = box.closest('dialog'); if (!d) box.scrollIntoView({ block: 'start', behavior: 'instant' }) }) }
   if (st.step === 8 && !st.det) count($('.tot', box));
@@ -70,7 +88,7 @@ function drawWiz(box, dir = 1) {
 }
 const save = () => { if (st.step === 8) store.set('pua-last', JSON.stringify(st)) }, last = () => { try { return JSON.parse(store.get('pua-last')) } catch { return null } }, esc = s => s.replace(/[&<>"]/g, '');
 function loading(box) {
-  if (calm || st.ldd) return; st.ldd = 1; const r = $('.wb', box), o = document.createElement('div'); o.className = 'ldg'; o.innerHTML = `<img src="${C.img}maister-face.webp" alt="" width="240" height="300"><b>${W.ld[0]}</b><i></i>`; r.append(o);
+  if (calm || st.ldd) return; st.ldd = 1; const r = $('.wb', box), o = document.createElement('div'); o.className = 'ldg'; o.innerHTML = `<b>${W.ld[0]}</b><i></i>`; r.append(o);
   [1, 2].forEach(i => setTimeout(() => { if (o.isConnected) $('b', o).textContent = W.ld[i] }, i * 650)); setTimeout(() => o.remove(), 2000);
 }
 function fresh(box) {
@@ -121,6 +139,7 @@ document.addEventListener('click', e => {
   if (m) { const c = m.previousElementSibling; c.classList.toggle('on'); m.classList.toggle('on') }
   if (v) { e.preventDefault(); const d = $('#pop-vid'); $('video', d)?.remove(); const x = document.createElement('video'); x.src = v.dataset.video; x.controls = x.autoplay = x.playsInline = true; d.append(x); d.onclose = () => x.remove(); d.showModal() }
   if (t.closest('dialog .x, .nah') || t.matches('dialog.pop')) t.closest('dialog').close();
+    const st = t.closest('[data-st]'); if (st) { const q = $$(`button[data-b="${st.dataset.st}"]`), i = q.findIndex(x => x.getAttribute('aria-pressed') === 'true'); q[(i + +st.value + q.length) % q.length].click(); return }
     if (b) { const g = b.dataset.b; $$(`[data-b="${g}"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); $$(`[data-p="${g}"]`).forEach(x => x.hidden = x.dataset.i !== b.value); place() }
   const o = $('.nav details[open]'); if (o && !o.contains(t)) o.open = false;
 }, true);
@@ -131,10 +150,9 @@ function offer() {
   clearInterval(offT); offT = setInterval(() => {
     const t = (performance.now() - born) / 1000; sess.set('pua-t', Math.round(t)); if (paid() || busy() || document.hidden) return;
     const w = $('main .wiz'), r = w && w.getBoundingClientRect(); if (r && r.top < innerHeight * .7 && r.bottom > innerHeight * .3) return;
-    if (t > 14 && !sess.get('pua-off5')) { sess.set('pua-off5', '1'); pop('off') } else if (t > 90 && !sess.get('pua-ph')) { sess.set('pua-ph', '1'); pop('ph') }
+    if (t > 45 && !sess.get('pua-off5')) { sess.set('pua-off5', '1'); pop('off') }
   }, 3000);
 }
-document.addEventListener('mouseout', e => { if (e.relatedTarget || e.clientY > 4 || busy() || paid() || sess.get('pua-bye') || performance.now() < 25000) return; sess.set('pua-bye', '1'); pop('bye') });
 /* ---------- помічник: сценарій без сервера ---------- */
 const KEY = [['small', /дріб|мелк|одн[уа] плит|кілька плит|пару плит|замін|small|repair/i], ['book', /замір|замер|запис|передзв|перезв|подзв|позвон|visit|book|call|measure/i], ['price', /цін|цен|кошт|стои|стоим|прайс|скільки за|сколько за|знижк|скидк|price|cost|how much|discount/i], ['time', /термін|строк|срок|довго|долго|трива|длит|днів|дней|коли|когда|time|long|when/i], ['warr', /гарант|договір|договор|guarant|contract/i], ['grout', /затир|епокс|эпокс|шов|шви|швы|grout/i], ['base', /основ|стяж|рівн|ровн|гідро|гидро|screed|base|level/i], ['size', /формат|розмір|размер|яку плит|какую плит|60|120|size|tile/i], ['where', /район|місто|город|київ|киев|дніпр|днепр|област|where|city|area/i]];
 const say = (who, html) => { const l = $('.hcl'), p = document.createElement('div'); p.className = who; if (typeof html === 'string') p.textContent = html; else p.append(html); l.append(p); l.scrollTop = l.scrollHeight; return p };
@@ -148,7 +166,7 @@ function reply(k) {
 }
 function closeHelp() { const h = $('.hch'); if (h) { h.hidden = true; $('.hbt').setAttribute('aria-expanded', false) } }
 function openHelp() { $$('dialog[open]').forEach(d => d.close()); $('.hbu').hidden = true; $('.hch').hidden = false; $('.hbt').setAttribute('aria-expanded', true); if (!$('.hcl').children.length) say('us', S.cw.hi); if (matchMedia('(min-width:700px)').matches) $('.hci input').focus() }
-function bubble(k) { const b = $('.hbu'); if (!b || !$('.hch').hidden || sess.get('pua-b-' + k) || $('dialog[open]')) return; sess.set('pua-b-' + k, '1'); b.textContent = S.cw[k]; b.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => b.hidden = true, 7000) }
+function bubble(k) { return; const b = $('.hbu'); if (!b || !$('.hch').hidden || sess.get('pua-b-' + k) || $('dialog[open]')) return; sess.set('pua-b-' + k, '1'); b.textContent = S.cw[k]; b.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => b.hidden = true, 7000) }
 
 /* ---------- форми ---------- */
 const mask = v => { if (/^\s*(\+?3?8?0?|\+(?!3)\d.*)$/.test(v)) return v; const d = v.replace(/\D/g, '').replace(/^(380|80|0)/, '').replace(/^0+/, '').slice(0, 9); return '+38 (0' + d.slice(0, 2) + (d.length >= 2 ? ') ' : '') + d.slice(2, 5) + (d.length > 5 ? '-' + d.slice(5, 7) : '') + (d.length > 7 ? '-' + d.slice(7) : '') };
@@ -189,6 +207,7 @@ function place() {
   });
 }
 function autos() {
+  const calm = true; // спокійний сайт: вкладки й каруселі не крутяться самі
   ios.forEach(x => x.disconnect()); ios = [];
   $$('[data-auto]').forEach(el => {
     const g = el.dataset.auto, ms = +el.dataset.ms, b = $$(`button[data-b="${g}"]`, el); let on = false, hold = 0;

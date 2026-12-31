@@ -46,6 +46,7 @@ def url(l,k):
     if k not in P[l]: l='uk'
     return f"{l}-{k.replace('_','-')}.html" if PRE else BASE+path(l,k)
 A='' if PRE else BASE+'/'
+import hashlib; VER=hashlib.md5((ROOT/'static/site.css').read_bytes()+(ROOT/'static/site.js').read_bytes()).hexdigest()[:8] # щоб браузер не тримав старі стилі
 def img(n,i,sizes='(max-width:820px) 100vw, 50vw',eager=False,alt=None):
     import cv2
     h,w=DIM.setdefault(n,cv2.imread(str(ROOT/f'assets/img/{n}.webp')).shape[:2])
@@ -175,13 +176,13 @@ def page(k,l,m=None,nf=False):
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>{cs}
 <meta name="description" content="{esc(p['D'])}">{seo}
 <meta property="og:type" content="{'article' if k in POSTS else 'website'}"><meta property="og:site_name" content="{t('brand')}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(p['D'])}"><meta property="og:url" content="{u}"><meta property="og:image" content="{ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{loc}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#071a4f">
-<link rel="icon" href="{A}assets/favicon.ico" sizes="48x48"><link rel="icon" href="{A}assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{A}assets/apple-touch-icon.png"><link rel="preload" href="{A}assets/fonts/rubik-{'latin' if l=='en' else 'cyrillic'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{A}assets/site.css">
+<link rel="icon" href="{A}assets/favicon.ico" sizes="48x48"><link rel="icon" href="{A}assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{A}assets/apple-touch-icon.png"><link rel="preload" href="{A}assets/fonts/rubik-{'latin' if l=='en' else 'cyrillic'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{A}assets/site.css?v={VER}">
 {'' if nf else f'<script type="application/ld+json">{schema(k,t)}</script>'}{ts}</head>
 <body><a class="skip" href="#main">{t('skip')}</a>{header(k,t)}
 <main id="main">{m or main(k,t)}</main>
 {footer(t)}
 <script type="application/json" id="strings">{json.dumps(js,ensure_ascii=False).replace('<','\\u003c')}</script>
-<script>window.PUA={json.dumps(C)}</script><script src="{A}assets/site.js" defer></script></body></html>'''
+<script>window.PUA={json.dumps(C)}</script><script src="{A}assets/site.js?v={VER}" defer></script></body></html>'''
 if __name__=='__main__':
     shutil.rmtree(OUT,ignore_errors=True); shutil.copytree(ROOT/'assets',OUT/'assets')
     for f in('site.css','site.js'): shutil.copy(ROOT/'static'/f,OUT/'assets'/f)

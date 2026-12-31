@@ -1,5 +1,16 @@
 # Живі фото з об'єктів (o-*): опис трьома мовами. Файли: assets/img/<імʼя>.webp, -860, -400
 C={
+'l-gap':("Відео: щілинний лоток у підлозі біля басейну","Видео: щелевой лоток в полу у бассейна","Video: slot drain in the pool floor"),
+'l-step':("Відео: вулична сходинка з ребром 45°","Видео: уличная ступень с ребром 45°","Video: outdoor step with a 45° edge"),
+'l-marble':("Відео: стіна душу з цілої плити під мармур","Видео: стена душа из цельной плиты под мрамор","Video: shower wall in one marble-look slab"),
+'l-fire':("Відео: камін і полиця в чорних плитах","Видео: камин и полка в чёрных плитах","Video: fireplace and ledge in black slabs"),
+'l-bath':("Відео: екран ванни з плитки під дерево","Видео: экран ванны из плитки под дерево","Video: wood-look tiled bath panel"),
+'l-hamam':("Відео: хамам, синя мозаїка на стелі й плити під камінь","Видео: хамам, синяя мозаика на потолке и плиты под камень","Video: hammam with blue mosaic ceiling and stone-look slabs"),
+'w-shower':("Душові з темного керамограніту","Душевые из тёмного керамогранита","Showers in dark porcelain"),
+'w-wall':("Чорна стіна з великих плит","Чёрная стена из больших плит","Black wall of large slabs"),
+'w-step':("Нижні сходинки з темного керамограніту","Нижние ступени из тёмного керамогранита","Lower steps in dark porcelain"),
+'w-kitchen':("Кухонна стіна з двох плит і стільниця під мармур","Кухонная стена из двух плит и столешница под мрамор","Two-slab kitchen wall with a marble-look worktop"),
+'w-lounge':("Плиточник лежить на щойно викладеному лежаку басейну","Плиточник лежит на только что выложенном лежаке бассейна","Tiler lying on the pool lounger he has just finished"),
 'o-pool':("Басейн під скляним дахом: чаша, сходи й підлога в керамограніті","Бассейн под стеклянной крышей: чаша, ступени и пол в керамограните","Pool under a glass roof tiled in porcelain"),
 'o-pool-lounge':("Лежак і сходи басейну, викладені з плит під камінь","Лежак и ступени бассейна из плит под камень","Pool lounger and steps built from stone-look slabs"),
 'o-pool-cross':("Клей гребінкою на краю чаші, лінії лазера","Клей гребёнкой на краю чаши, линии лазера","Combed adhesive on the pool edge with laser lines"),
@@ -60,10 +71,10 @@ STEP=_p('step','done','before','tape','corner','tape2','before2','tape3','raw','
 BLACK=_p('black','','before','clips','corner','level','line','corner2','wide','clips2'); MARB=_p('marble','done','','glue','slab','grout','board','door','tall')
 GRATE=_p('grate','','fit','fit2','slabs'); ROOF=_p('roof','','row','grout')
 # галереї проєктів
-GAL=dict(pool=POOL,cant=STEP+BEAM,black=BLACK,calac=MARB,roof=ROOF,fire=['o-fire-wide','o-fire'],grate=GRATE,dark=['o-shower-dark'])
+GAL=dict(pool=POOL,cant=STEP+BEAM,black=BLACK,calac=MARB,roof=ROOF,fire=['o-fire'],grate=GRATE,dark=['o-shower-dark'])
 # галереї послуг
 SHOTS=dict(large=['o-black-wide','o-slab-marble','o-column','o-pool-slab','o-black-clips','o-grate-slabs','o-wood-slab','o-black-level','o-pool-hall4','o-wood-slab2','o-black-line'],
- bath=['o-marble-done','o-marble','o-shower-dark','o-shower-stone','o-bath-floor','o-marble-glue','o-marble-slab','o-grate','o-marble-grout','o-wood-slab','o-marble-tall','o-marble-board'],
+ bath=['o-marble','o-shower-dark','o-shower-stone','o-bath-floor','o-marble-glue','o-marble-slab','o-grate','o-marble-grout','o-wood-slab','o-marble-tall','o-marble-board'],
  floor=['o-pool','o-pool-heat','o-pool-laser','o-bath-floor','o-pool-deck','o-pool-cross','o-roof-row','o-screed','o-pool-deck2','o-roof-grout','o-pool-edge'],
  wall=['o-black','o-shower-stone','o-black-clips2','o-marble-slab','o-column','o-black-level','o-marble-door','o-black-line','o-pool-hall3','o-marble-tall'],
  stairs=['o-step-done','o-step-tape','o-beam-tape','o-step-corner','o-beam-up','o-step-tape2','o-pool-steps','o-beam','o-outstep']+[x for x in STEP+BEAM if x not in('o-step-done','o-step-tape','o-beam-tape','o-step-corner','o-beam-up','o-step-tape2','o-beam')],
@@ -73,4 +84,11 @@ SHOTS=dict(large=['o-black-wide','o-slab-marble','o-column','o-pool-slab','o-bla
  grout=['o-marble-grout','o-roof-grout','o-pool-lounge','o-pool','o-shower-dark'],
  hidden=['o-grate-fit','o-grate','o-marble-door','o-pool-drain2','o-shower-dark','o-sill','o-marble-board','o-pool-drain','o-pool-wall'])
 _top=['o-pool-lounge','o-step-done','o-black','o-marble-done','o-grate','o-roof','o-outstep','o-shower-dark','o-step-corner','o-black-clips','o-pool-cross','o-beam-up','o-fire-wide']
-ALL=_top+[x for x in C if x not in _top]
+_top=[x for x in _top if x not in('o-marble-done','o-outstep','o-fire-wide')] # їх показує живе відео
+for _n,_v in((0,'l-marble'),(3,'l-fire'),(5,'l-step'),(9,'l-gap')): _top.insert(_n+1,_v) # живі кадри між фото
+_top=_top[:13]+['l-bath','l-hamam']+_top[13:]
+ALL=_top+[x for x in C if x not in _top and x[:2]!='w-']
+for _k,_v in dict(pool=[(1,'l-gap')],calac=[(1,'l-marble')],fire=[(0,'l-fire')]).items():
+    for _i,_n in _v: GAL[_k]=GAL[_k][:_i]+[_n]+GAL[_k][_i:]
+for _k,_v in dict(large=[(1,'l-fire'),(3,'l-marble')],bath=[(1,'l-marble'),(4,'l-bath')],floor=[(1,'l-gap')],wall=[(1,'l-marble'),(4,'l-fire')],stairs=[(3,'l-step')],cut=[(1,'l-step'),(4,'l-fire')],outdoor=[(1,'l-step')],hidden=[(1,'l-gap'),(3,'l-marble')],grout=[(1,'l-gap')]).items():
+    for _i,_n in _v: SHOTS[_k]=SHOTS[_k][:_i]+[_n]+SHOTS[_k][_i:]

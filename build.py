@@ -49,6 +49,7 @@ A='' if PRE else BASE+'/'
 def img(n,i,sizes='(max-width:820px) 100vw, 50vw',eager=False,alt=None):
     import cv2
     h,w=DIM.setdefault(n,cv2.imread(str(ROOT/f'assets/img/{n}.webp')).shape[:2])
+    if n[:2]=='l-': return f'<video class="lvv" muted loop playsinline preload="none" poster="{A}assets/img/{n}.webp" data-live="{A}assets/live/{n[2:]}.mp4" width="{w}" height="{h}" role="img" aria-label="{esc(T(L[i]).x(*PHC[n]))}"></video>'
     return f'<img src="{A}assets/img/{n}.webp" srcset="{A}assets/img/{n}-400.webp 480w, {f'{A}assets/img/{n}-860.webp 860w, ' if w>860 and not PRE else ''}{A}assets/img/{n}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{esc(((T('uk') if i==0 else T('ru') if i==1 else T('en')).x(*A2[n]) if n in A2 else IMG[n][i]) if alt is None else alt)}"'+(' fetchpriority="high">' if eager else ' loading="lazy" decoding="async">')
 DIM={}
 LOGO='<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#1d46d8" d="M0 0h16v17H0zM0 20h16v16H0zM19 20h17v16H19z"/><path fill="#ff6a13" d="M19 0h7l10 10v7H19z"/></svg>'

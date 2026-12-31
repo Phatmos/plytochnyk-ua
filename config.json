@@ -28,6 +28,21 @@
    ]
   },
   {
+   "file": "v-explain",
+   "project": "fire",
+   "services": [
+    "cut",
+    "wall",
+    "large"
+   ],
+   "voice": 1,
+   "t": [
+    "Камін: як розкласти три плити",
+    "Камин: как разложить три плиты",
+    "The fireplace: laying out three slabs"
+   ]
+  },
+  {
    "file": "steps",
    "project": "cant",
    "services": [
@@ -51,6 +66,21 @@
     "Чорна стіна до стелі",
     "Чёрная стена до потолка",
     "A black wall to the ceiling"
+   ]
+  },
+  {
+   "file": "v-gap",
+   "project": "pool",
+   "services": [
+    "floor",
+    "hidden",
+    "grout"
+   ],
+   "voice": 1,
+   "t": [
+    "«Краса! Взагалі файна!»",
+    "«Красота! Вообще отлично!»",
+    "“Beautiful! Really nice!”"
    ]
   },
   {
@@ -94,6 +124,20 @@
     "Балка над сходами",
     "Балка над лестницей",
     "The beam above the stairs"
+   ]
+  },
+  {
+   "file": "v-fire",
+   "project": "fire",
+   "services": [
+    "wall",
+    "large"
+   ],
+   "voice": 1,
+   "t": [
+    "«Завтра кути, і буде квітка»",
+    "«Завтра углы, и будет конфетка»",
+    "“Corners tomorrow, then it is a beauty”"
    ]
   },
   {

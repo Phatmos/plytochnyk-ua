@@ -53,7 +53,7 @@ def img(n,i,sizes='(max-width:820px) 100vw, 50vw',eager=False,alt=None):
     if n[:2]=='l-': return f'<video class="lvv" muted loop playsinline preload="none" poster="{A}assets/img/{n}.webp" data-live="{A}assets/live/{n[2:]}.mp4" width="{w}" height="{h}" role="img" aria-label="{esc(T(L[i]).x(*PHC[n]))}"></video>'
     return f'<img src="{A}assets/img/{n}.webp" srcset="{A}assets/img/{n}-400.webp 480w, {f'{A}assets/img/{n}-860.webp 860w, ' if w>860 and not PRE else ''}{A}assets/img/{n}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{esc(((T('uk') if i==0 else T('ru') if i==1 else T('en')).x(*A2[n]) if n in A2 else IMG[n][i]) if alt is None else alt)}"'+(' fetchpriority="high">' if eager else ' loading="lazy" decoding="async">')
 DIM={}
-LOGO='<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#1d46d8" d="M0 0h16v17H0zM0 20h16v16H0zM19 20h17v16H19z"/><path fill="#ff6a13" d="M19 0h7l10 10v7H19z"/></svg>'
+LOGO='<svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M0 0h17v17H0zM0 19h17v17H0zM19 19h17v17H19z"/><path fill="#d8b88c" d="M19 0h8l9 9v8H19z"/></svg>'
 def inline(s,l):
     s=esc(s).replace('&#x27;',"'").replace('&quot;','"')
     s=re.sub(r'\[\[(\w+)\|(.+?)\]\]',lambda m:f'<a href="{url(l,m[1])}">{m[2]}</a>',s)
@@ -69,6 +69,7 @@ class T:
 def opt(t,pre,keys): return ''.join(f'<option value="{k}">{t(pre+k)}</option>' for k in keys)
 IC=dict(doc='<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',shield='<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/>',pin='<path d="M12 21s-6-6-6-11a6 6 0 0112 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2.4"/>',tile='<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',phone='<path d="M6 4h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3a2 2 0 01-2 2A15 15 0 014 6a2 2 0 012-2z"/>',cam='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/>',mail='<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',
 bath='<path d="M3 12h18v3a4 4 0 01-4 4H7a4 4 0 01-4-4zM6 12V6a2.500 2.500 0 015 0M7 19l-1 2M17 19l1 2"/>',floor='<path d="M3 17l9-5 9 5-9 5zM7.500 14.500l9 5M16.500 14.500l-9 5M12 3v6M9.500 6.500L12 9l2.500-2.500"/>',wall='<path d="M3 4h18v16H3zM3 9.300h18M3 14.700h18M9 4v5.300M15 9.300v5.400M9 14.700V20"/>',kitchen='<path d="M3 11h18v9H3zM12 11v9M6 14v2M15 14v2M6 7h3M15 7h3M4.500 4h15"/>',large='<path d="M6 2.500h12v19H6zM9 18c1-5 5-4 6-11M3 6v12M21 6v12"/>',stairs='<path d="M3 20h18V5h-4.500v4.500H12V14H7.500v3H3z"/>',mosaic='<path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/>',grout='<path d="M3 5h8v14H3zM13 5h8v14h-8zM12 2v20"/>',cut='<path d="M4 20L20 4M4 20h9l7-7V4M9 15h3"/>',prep='<path d="M3 20h18M3 16c3-2 6 2 9 0s6-2 9 0M12 3l4 5h-8zM12 8v4"/>',pattern='<path d="M3 9l6-6 3 3-6 6zM12 6l6 6-3 3-6-6zM6 15l6-6M15 15l-6 6-3-3 6-6zM18 12l3 3-6 6"/>',outdoor='<path d="M12 2v3M4.500 5.500L6.500 7.500M19.500 5.500l-2 2M7 12a5 5 0 0110 0M2 16h20M5 20h14"/>',house='<path d="M3 11l9-8 9 8v10H3zM9 21v-7h6v7"/>',
+hidden='<path d="M4 4h16v16H4zM9 9h6v6H9z"/>',
 play='<path d="M8 5l11 7-11 7z" fill="currentColor"/>',user='<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.600-7 8-7s8 2 8 7"/>',bk='<path d="M19 12H5M11 6l-6 6 6 6"/>',dn='<path d="M6 9l6 6 6-6"/>',up='<path d="M6 15l6-6 6 6"/>',snd='<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>',mute='<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/>',two='<path d="M2 13l4 4L14 7M10 16l1 1L20 7"/>',sig='<path d="M4 20v-4M9 20v-7M14 20V9M19 20V5"/>',wifi='<path d="M3 9c5-5 13-5 18 0M6 13c3-3 9-3 12 0M9.500 16.500c1.500-1.500 3.500-1.500 5 0"/>',bat='<path d="M2 8h17v9H2zM21.500 11v3"/><path fill="currentColor" d="M4 10h12v5H4z"/>',clip='<path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.500 3.500 0 015 5l-9 9a1.800 1.800 0 01-2.500-2.500L15 7"/>',mic='<path d="M9 4h6v9H9zM5 11c0 9 14 9 14 0M12 18v3"/>',arr='<path d="M5 12h14M13 6l6 6-6 6"/>',x='<path d="M6 6l12 12M18 6L6 18"/>',ok='<path d="M4 12.500l5 5L20 6.500"/>',tg='<path d="M21 4L3 11l6 2.500L19 6l-7.500 8.500L18 20z"/>',calc='<path d="M5 3h14v18H5zM8 6.500h8v3H8zM8.500 13h.01M12 13h.01M15.500 13h.01M8.500 17h.01M12 17h.01M15.500 17h.01"/>',gift='<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-5 0-6-4-3-4 2 0 3 4 3 4s1-4 3-4c3 0 2 4-3 4z"/>',laser='<path d="M8 13h8v8H8zM12 13V9M3 6h18M12 3v6"/>',cup='<path d="M7 3v6M17 3v6M4 9h6v4H4zM14 9h6v4h-6zM7 13v8M17 13v8M7 17h10"/>',saw='<circle cx="12" cy="12" r="6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2 2M16.400 16.400l2 2M18.400 5.600l-2 2M7.600 16.400l-2 2"/><circle cx="12" cy="12" r="1.500"/>',ig='<path d="M4 4h16v16H4z"/><circle cx="12" cy="12" r="3.800"/><path d="M16.500 7.500h.01"/>',fb='<path d="M14 8h3V4h-3c-2.500 0-4 1.500-4 4v3H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1z"/>',ask='<path d="M4 4h16v12H10l-5 4v-4H4zM9 9h6M9 12h4"/>')
 def ic(n): return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{IC[n]}</svg>'
 SW='<svg class="sw" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12C80 3 210 2 297 8"/></svg>'
@@ -90,7 +91,7 @@ def slider(t):
     more=[p for p in PR if p[0] not in('kitchen','gold')][:4]
     th+=''.join(f'<a href="{url(l,"p_"+p[0])}">{img(p[1][0],i,"240px",alt="")}{P[l]["p_"+p[0]]["N"]}</a>' for p in more)
     return f'<div class="bas"><div>{pan}</div><div class="bat"><div class="btx">{tx}</div><div class="thumbs">{th}</div></div></div>'
-def pat(kind,g='#fff',a='#c4cfdf',b='#aebcd0'):
+def pat(kind,g='#fff',a='#ced1d5',b='#bbbfc3'):
     o=''
     if kind=='straight': o=''.join(f'<path fill="{a if (x+y)%2 else b}" d="M{x*60+2} {y*60+2}h56v56h-56z"/>' for x in range(4) for y in range(4))
     if kind=='offset': o=''.join(f'<path fill="{a if (x+y)%2 else b}" d="M{x*120+2-(y%3)*40} {y*40+2}h116v36h-116z"/>' for x in range(4) for y in range(6))
@@ -101,7 +102,7 @@ def pat(kind,g='#fff',a='#c4cfdf',b='#aebcd0'):
                 x=i*30+j*60; y=i*30-j*60
                 if -60<x<240 and -90<y<240: o+=f'<path fill="{a}" d="M{x+1.5} {y+1.5}h57v27h-57z"/><path fill="{b}" d="M{x+1.5} {y+31.5}h27v57h-27z"/>'
     if kind=='mosaic':
-        import random; r=random.Random(7); c=['#1557e6','#0d2350','#5b8cff','#cfe0ff','#fff','#ff6a13']; w=[8,6,5,3,2,.4]
+        import random; r=random.Random(7); c=['#667d98','#2c343e','#99acc1','#e1e7ed','#fff','#c26e3d']; w=[8,6,5,3,2,.4]
         o=''.join(f'<path fill="{r.choices(c,w)[0]}" d="M{x*24+1} {y*24+1}h22v22h-22z"/>' for x in range(10) for y in range(10))
     return f'<svg viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="{g}" d="M0 0h240v240H0z"/>{o}</svg>'
 
@@ -161,7 +162,7 @@ def schema(k,t):
     return json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False).replace('<','\\u003c')
 OG=set()
 def OGP(k):
-    n=next(q for q in PR if 'p_'+q[0]==k)[1][0] if k[:2]=='p_' else CAT.get(k,'v-van'); OG.add(n); return n
+    n=next(q for q in PR if 'p_'+q[0]==k)[1][0] if k[:2]=='p_' else CAT.get(k,'stairs-koncha'); OG.add(n); return n
 def alts(k): return [l for l in L if k in P[l]]
 def page(k,l,m=None,nf=False):
     t=T(l);p=P[l][k];title=t('h404') if nf else p['T'];u=DOM+path(l,k)
@@ -175,8 +176,8 @@ def page(k,l,m=None,nf=False):
     return f'''<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>{cs}
 <meta name="description" content="{esc(p['D'])}">{seo}
-<meta property="og:type" content="{'article' if k in POSTS else 'website'}"><meta property="og:site_name" content="{t('brand')}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(p['D'])}"><meta property="og:url" content="{u}"><meta property="og:image" content="{ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{loc}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#071a4f">
-<link rel="icon" href="{A}assets/favicon.ico" sizes="48x48"><link rel="icon" href="{A}assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{A}assets/apple-touch-icon.png"><link rel="preload" href="{A}assets/fonts/rubik-{'latin' if l=='en' else 'cyrillic'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{A}assets/site.css?v={VER}">
+<meta property="og:type" content="{'article' if k in POSTS else 'website'}"><meta property="og:site_name" content="{t('brand')}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(p['D'])}"><meta property="og:url" content="{u}"><meta property="og:image" content="{ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{loc}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#100e0c">
+<link rel="icon" href="{A}assets/favicon.ico" sizes="48x48"><link rel="icon" href="{A}assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{A}assets/apple-touch-icon.png"><link rel="preload" href="{A}assets/fonts/noto-serif-display-{'latin' if l=='en' else 'cyrillic'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{A}assets/site.css?v={VER}">
 {'' if nf else f'<script type="application/ld+json">{schema(k,t)}</script>'}{ts}</head>
 <body><a class="skip" href="#main">{t('skip')}</a>{header(k,t)}
 <main id="main">{m or main(k,t)}</main>
@@ -186,7 +187,7 @@ def page(k,l,m=None,nf=False):
 if __name__=='__main__':
     shutil.rmtree(OUT,ignore_errors=True); shutil.copytree(ROOT/'assets',OUT/'assets')
     for f in('site.css','site.js'): shutil.copy(ROOT/'static'/f,OUT/'assets'/f)
-    (OUT/'assets/logo.svg').write_text(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))
+    (OUT/'assets/logo.svg').write_text(LOGO.replace('currentColor','#222a33').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))
     n=0
     for l in L:
         for k in P[l]:

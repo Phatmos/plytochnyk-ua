@@ -197,6 +197,7 @@ function autos() {
     el.addEventListener('pointerdown', () => hold = Date.now() + 15000); el.addEventListener('focusin', () => hold = Date.now() + 15000); el.addEventListener('input', () => hold = Date.now() + 15000);
     every(() => { if (!on || Date.now() < hold || el.matches(':hover') && g !== 'hr' || $('dialog[open]') || document.hidden) return; const i = b.findIndex(x => x.getAttribute('aria-pressed') === 'true'), n = (i + 1) % b.length; $$(`[data-b="${g}"]`).forEach(x => x.setAttribute('aria-pressed', x === b[n])); $$(`[data-p="${g}"]`).forEach(x => x.hidden = x.dataset.i !== b[n].value); place(); keep(b[n]) }, ms);
   });
+  reelsUi();
   $$('[data-car]').forEach(c => {
     let on = false, hold = 0; const step = () => (c.children[1]?.offsetLeft - c.children[0]?.offsetLeft) || c.clientWidth, mv = d => { const end = c.scrollLeft + c.clientWidth >= c.scrollWidth - 8; c.scrollTo({ left: d > 0 && end ? 0 : d < 0 && c.scrollLeft < 8 ? c.scrollWidth : c.scrollLeft + d * step(), behavior: calm ? 'auto' : 'smooth' }) };
     const a = $('.arr', c.closest('section')); if (a) $$('button', a).forEach((x, i) => x.onclick = () => { hold = Date.now() + 15000; mv(i ? 1 : -1) });
@@ -205,6 +206,47 @@ function autos() {
   });
 }
 const keep = x => { const r = x.parentElement; if (r.scrollWidth > r.clientWidth + 4) r.scrollTo({ left: x.offsetLeft - r.clientWidth / 2 + x.offsetWidth / 2, behavior: 'smooth' }) };
+/* ---------- рілси й фото ---------- */
+let mus = false, lastReel = null;
+function reelsUi() {
+  // прев'ю без звуку, лише поки картку видно
+  if (!calm && !navigator.connection?.saveData) $$('.rl').forEach(c => seen(c, v => {
+    let m = $('video', c);
+    if (v && !m) { m = document.createElement('video'); m.muted = m.loop = m.playsInline = true; m.setAttribute('playsinline', ''); m.preload = 'metadata'; m.src = c.dataset.v; m.style.opacity = 0; m.onplaying = () => { m.style.opacity = 1; c.classList.add('on') }; $('img', c).after(m) }
+    if (m) v && !$('dialog[open]') ? m.play().catch(() => 0) : m.pause();
+  }, { threshold: .6 }));
+}
+function openReel(btn) {
+  const d = $('#pop-reel'), box = $('.rvs', d), cs = [...btn.closest('.car').children], tpl = $('#tpl-reel'); $$('.rl video').forEach(v => v.pause()); lastReel = btn; box.innerHTML = '';
+  cs.forEach(c => {
+    const n = tpl.content.firstElementChild.cloneNode(true), v = $('video', n); v.poster = $('img', c).src; v.dataset.src = c.dataset.v; $('.rvb b', n).textContent = $('b', c).textContent;
+    const l = $('.pl', n); c.dataset.ln ? l.href = c.dataset.ln : l.remove();
+    v.ontimeupdate = () => $('.pg b', n).style.transform = `scaleX(${v.currentTime / v.duration || 0})`;
+    v.onclick = () => { v.paused ? v.play() : v.pause(); n.classList.toggle('pau', v.paused) };
+    $('.snd1', n).onclick = () => { mus = !mus; d.classList.toggle('mus', mus); $$('video', box).forEach(x => x.muted = !mus); $$('.snd1', box).forEach(x => x.setAttribute('aria-pressed', mus)); if (v.paused) { v.play(); n.classList.remove('pau') } };
+    $('.snd1', n).setAttribute('aria-label', $('.snd1 span', n).textContent); $('.snd1', n).setAttribute('aria-pressed', mus); box.append(n);
+  });
+  d.classList.toggle('mus', mus); d.showModal();
+  const list = [...box.children], load = n => { const v = n && $('video', n); if (v && !v.src) { v.src = v.dataset.src; v.preload = 'auto' } };
+  const o = new IntersectionObserver(l => l.forEach(e => { const v = $('video', e.target); if (e.isIntersecting) { load(e.target); load(e.target.nextElementSibling); v.muted = !mus; e.target.classList.remove('pau'); v.play().catch(() => { v.muted = true; v.play().catch(() => e.target.classList.add('pau')) }) } else { v.pause(); if (v.src) v.currentTime = 0 } }), { root: box, threshold: .6 });
+  box.scrollTop = list[+cs.indexOf(btn)].offsetTop; list.forEach(x => o.observe(x));
+  const mv = k => box.scrollBy({ top: k * box.clientHeight, behavior: calm ? 'auto' : 'smooth' });
+  $$('[data-rd]', d).forEach(b => b.onclick = () => mv(+b.dataset.rd));
+  d.onkeydown = e => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); mv(k) } };
+  d.onclose = () => { o.disconnect(); box.innerHTML = ''; if (lastReel?.isConnected) lastReel.focus({ preventScroll: true }) };
+}
+function openShot(btn) {
+  const d = $('#pop-lb'), box = $('.lbs', d), cs = $$('[data-lb]', btn.closest('[data-lbs]')); box.innerHTML = '';
+  cs.forEach(c => { const n = document.createElement('div'), i = new Image; i.loading = 'lazy'; i.decoding = 'async'; i.alt = c.dataset.c; i.src = c.dataset.lb; n.append(i); box.append(n) });
+  const cap = () => { const n = Math.round(box.scrollLeft / box.clientWidth), c = cs[n]; if (c) $('.lbc', d).innerHTML = `<b>${n + 1} / ${cs.length}</b>` + c.dataset.c.replace(/</g, '&lt;') };
+  d.showModal(); box.scrollLeft = cs.indexOf(btn) * box.clientWidth; cap(); box.onscroll = cap;
+  const mv = k => box.scrollBy({ left: k * box.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+  $$('[data-ld]', d).forEach(b => b.onclick = () => mv(+b.dataset.ld));
+  d.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); mv(k) } };
+  d.onclose = () => { box.innerHTML = ''; btn.focus({ preventScroll: true }) };
+}
+document.addEventListener('click', e => { const r = e.target.closest('.rl'), l = e.target.closest('button[data-lb]'); if (r) openReel(r); if (l) openShot(l) });
+
 /* ---------- живі деталі сторінок ---------- */
 let timers = [];
 const every = (f, ms) => { timers.push(setInterval(f, ms)) };

@@ -12,64 +12,183 @@
  "turnstile_sitekey": "",
  "reels": [
   {
-   "img": "kitchen-before",
-   "t": [
-    "Клей під велику плиту",
-    "Клей под большую плиту",
-    "Adhesive for a big slab"
+   "file": "pool",
+   "project": "pool",
+   "services": [
+    "large",
+    "floor",
+    "outdoor",
+    "grout",
+    "hidden"
    ],
-   "url": "",
-   "video": ""
+   "t": [
+    "Басейн: від бетону до каменю",
+    "Бассейн: от бетона до камня",
+    "A pool: from concrete to stone"
+   ]
   },
   {
-   "img": "stairs-marble",
-   "t": [
-    "Сходинка під 45°",
-    "Ступень под 45°",
-    "A 45° stair edge"
+   "file": "steps",
+   "project": "cant",
+   "services": [
+    "stairs",
+    "cut"
    ],
-   "url": "",
-   "video": ""
+   "t": [
+    "Газоблок став каменем",
+    "Газоблок стал камнем",
+    "Block turned to stone"
+   ]
   },
   {
-   "img": "floor-wood",
-   "t": [
-    "Підлога під дерево",
-    "Пол под дерево",
-    "Wood-look floor"
+   "file": "black",
+   "project": "black",
+   "services": [
+    "wall",
+    "large"
    ],
-   "url": "",
-   "video": ""
+   "t": [
+    "Чорна стіна до стелі",
+    "Чёрная стена до потолка",
+    "A black wall to the ceiling"
+   ]
   },
   {
-   "img": "waterproof",
-   "t": [
-    "Гідроізоляція ванни",
-    "Гидроизоляция ванной",
-    "Bathroom waterproofing"
+   "file": "grate",
+   "project": "grate",
+   "services": [
+    "hidden",
+    "cut",
+    "bath"
    ],
-   "url": "",
-   "video": ""
+   "t": [
+    "Трап вирізали з плитки",
+    "Трап вырезали из плитки",
+    "A drain cut from tile"
+   ]
   },
   {
-   "img": "mitre-corner",
-   "t": [
-    "Стик на підвіконні",
-    "Стык на подоконнике",
-    "Mitred window sill"
+   "file": "marble",
+   "project": "calac",
+   "services": [
+    "bath",
+    "wall",
+    "grout",
+    "prep"
    ],
-   "url": "",
-   "video": ""
+   "t": [
+    "Білий мармур у санвузлі",
+    "Белый мрамор в санузле",
+    "White marble-look bathroom"
+   ]
   },
   {
-   "img": "bath-irpin",
-   "t": [
-    "Ухил «конвертом»",
-    "Уклон «конвертом»",
-    "Envelope-cut slope"
+   "file": "beam",
+   "project": "cant",
+   "services": [
+    "stairs",
+    "cut",
+    "large"
    ],
-   "url": "",
-   "video": ""
+   "t": [
+    "Балка над сходами",
+    "Балка над лестницей",
+    "The beam above the stairs"
+   ]
+  },
+  {
+   "file": "fire",
+   "project": "fire",
+   "services": [
+    "cut",
+    "wall",
+    "large"
+   ],
+   "t": [
+    "Камін у чорних плитах",
+    "Камин в чёрных плитах",
+    "A fireplace in black slabs"
+   ]
+  },
+  {
+   "file": "roof",
+   "project": "roof",
+   "services": [
+    "outdoor",
+    "floor"
+   ],
+   "t": [
+    "Тераса просто на даху",
+    "Терраса прямо на крыше",
+    "A terrace on the roof"
+   ]
+  },
+  {
+   "file": "gap",
+   "project": "pool",
+   "services": [
+    "floor",
+    "hidden",
+    "prep"
+   ],
+   "t": [
+    "Лоток, якого майже не видно",
+    "Лоток, которого почти не видно",
+    "A drain you barely see"
+   ]
+  },
+  {
+   "file": "outstep",
+   "project": "",
+   "services": [
+    "outdoor",
+    "stairs",
+    "cut"
+   ],
+   "t": [
+    "Ребро 45° на вулиці",
+    "Ребро 45° на улице",
+    "A 45° edge outdoors"
+   ]
+  },
+  {
+   "file": "dark",
+   "project": "dark",
+   "services": [
+    "bath",
+    "wall"
+   ],
+   "t": [
+    "Темні душові",
+    "Тёмные душевые",
+    "Dark showers"
+   ]
+  },
+  {
+   "file": "wood",
+   "project": "",
+   "services": [
+    "bath",
+    "floor"
+   ],
+   "t": [
+    "Екран ванни під дерево",
+    "Экран ванны под дерево",
+    "A wood-look bath panel"
+   ]
+  },
+  {
+   "file": "saw",
+   "project": "",
+   "services": [
+    "cut",
+    "large"
+   ],
+   "t": [
+    "Ріжемо плити на об'єкті",
+    "Режем плиты на объекте",
+    "Cutting slabs on site"
+   ]
   }
  ],
  "min_area": 8

@@ -32,7 +32,7 @@ U = {
 'p_prep':["Стяжка, вирівнювання, гідроізоляція, перезатирка","Стяжка, выравнивание, гидроизоляция, перезатирка","Screed, levelling, waterproofing, regrouting"],'p_ask':["після заміру","после замера","after measuring"],
 'p_cap':["Прайс на роботи","Прайс на работы","Price list"],
 'dk':["Райони виїзду в Києві та області","Районы выезда в Киеве и области","Districts we cover in Kyiv region"],'dd':["Райони Дніпра","Районы Днепра","Dnipro districts"],
-'fall':["Усі","Все","All"],'fbath':["Ванні","Ванные","Bathrooms"],'fstairs':["Сходи","Ступени","Stairs"],'fother':["Кухня, підлога, підвіконня","Кухня, пол, подоконники","Kitchen, floors, sills"],
+'fall':["Усі","Все","All"],'fbath':["Ванні","Ванные","Bathrooms"],'fstairs':["Сходи","Ступени","Stairs"],'fother':["Басейн, стіни, підлога","Бассейн, стены, пол","Pool, walls, floors"],
 'ck':["Необхідні cookies зберігають мову й цей вибір. Аналітику вмикаємо лише за вашою згодою.","Необходимые cookies хранят язык и этот выбор. Аналитику включаем только с вашего согласия.","Necessary cookies keep your language and this choice. Analytics runs only if you agree."],'ckn':["Лише необхідні","Только необходимые","Necessary only"],'cka':["Прийняти всі","Принять все","Accept all"],'cks':["Налаштування cookies","Настройки cookies","Cookie settings"],
 'info':["Інформація","Информация","Information"],'cont':["Контакти","Контакты","Contact"],'prev':["Назад","Назад","Previous"],'next':["Далі","Дальше","Next"],
 'copy':["Укладання плитки в Києві та Дніпрі","Укладка плитки в Киеве и Днепре","Tile installation in Kyiv and Dnipro"],

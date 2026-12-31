@@ -400,4 +400,4 @@ h2,h1{font-weight:450;text-wrap:balance}
 .mp .ar path{fill:#26211c!important;stroke:#4a4138!important;stroke-width:1.5!important}.ar path:hover{fill:#322b24}.mp text{font:500 13px Onest,Arial,sans-serif;fill:#cfc5b8;stroke:#15120f99}.rv{stroke:#5b7078!important}.mpin{filter:none}
 @media(max-width:900px){.mp text{font-size:17px}}
 .ck-bar .btn:not(.ln){background:#e8d0ab!important;color:#1a1511!important}.wrd span b{background:none!important}
-.rvi :is(i,b){background-color:#e8d0ab!important}
+.rvi .pg b{background:#e8d0ab!important}
